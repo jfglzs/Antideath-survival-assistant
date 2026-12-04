@@ -165,6 +165,6 @@ public class PlayerUtils {
         if (connection == null)
             return null;
 
-        return connection.getPlayerInfo(playerName);
+        return connection.getListedOnlinePlayers().stream().filter(info -> getName(info.getProfile()).equals(playerName)).findFirst().orElse(null);
     }
 }

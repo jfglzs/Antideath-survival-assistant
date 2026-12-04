@@ -1,14 +1,14 @@
-package io.github.jfglzs.asa.mixin.feature.functions.tabFilter;
+package io.github.jfglzs.asa.mixin.feature.functions.tabModifies;
 
 import io.github.jfglzs.asa.config.Configs;
 import io.github.jfglzs.asa.utils.PlayerUtils;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Mixin(PlayerTabOverlay.class)
@@ -23,8 +23,12 @@ public abstract class PlayerTabOverlay_Mixin {
             )
     )
     private List<PlayerInfo> extractRenderState(List<PlayerInfo> original) {
+        if (! (Configs.Functions.TAP_FILTER.getBooleanValue() || Configs.Functions.TAP_HIDE_FAKE.getBooleanValue()))
+            return original;
+
+        ArrayList<PlayerInfo> list = new ArrayList<>();
+
         if (Configs.Functions.TAP_FILTER.getBooleanValue()) {
-            ObjectArrayList<PlayerInfo> list = new ObjectArrayList<>();
             for (PlayerInfo entry : original) {
                 var name = PlayerUtils.getName(entry.getProfile());
                 if (Configs.Functions.ENABLE_TAP_FILTER_WHITELIST.getBooleanValue()) {
@@ -32,9 +36,7 @@ public abstract class PlayerTabOverlay_Mixin {
                         list.add(entry);
                 }
                 else if (Configs.Functions.ENABLE_TAP_FILTER_PREFIX.getBooleanValue()) {
-                    if (Configs.Lists.TAP_FILTER_PREFIX.getStrings()
-                                                      .stream()
-                                                      .noneMatch(name::startsWith))
+                    if (Configs.Lists.TAP_FILTER_PREFIX.getStrings().stream().noneMatch(name::startsWith))
                         list.add(entry);
                 }
                 else {
@@ -42,9 +44,12 @@ public abstract class PlayerTabOverlay_Mixin {
                         list.add(entry);
                 }
             }
-            return list;
         }
-        return original;
+
+        if (Configs.Functions.TAP_HIDE_FAKE.getBooleanValue())
+            return list.stream().filter(info -> info.getLatency() != 0).toList();
+
+        return list;
     }
 }
 

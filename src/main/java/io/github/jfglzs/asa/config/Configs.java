@@ -42,7 +42,6 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.DISABLES) public static final ConfigBooleanHotkeyed DISABLE_SUBTITLE_OVERLAY_BACKGROUND = new ConfigBooleanHotkeyed("disableSubtitleBackGround", false, "", "").apply(ALL);
         @Config(tab = Tab.DISABLES) public static final ConfigBooleanHotkeyed CONFIRM_SCREEN_ALWAYS_YES = new ConfigBooleanHotkeyed("disableEnsureScreen", false, "", "").apply(ALL);
         @Config(tab = Tab.DISABLES) public static final ConfigBooleanHotkeyed DISABLE_CLIENT_LIGHT_UPDATE = new ConfigBooleanHotkeyed("disableClientLightUpdate", false, "", "").apply(ALL);
-
     }
 
     public static class Optimizations {
@@ -132,6 +131,7 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed FORCE_USE_FIREWORK = new ConfigBooleanHotkeyed("forceUseFireWork", false, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed USE_SIGN_RUN_COMMAND = new ConfigBooleanHotkeyed("useSignRunCommand", false, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed FAKE_PLAYER_TELEPORT_MENU = new ConfigBooleanHotkeyed("spectatorTelePortMenu", false, "", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed TAP_HIDE_FAKE = new ConfigBooleanHotkeyed("tapHideFake", false, "", "").apply(ALL);
     }
 
     @Config public static final ConfigBooleanHotkeyed DEBUG = new ConfigBooleanHotkeyed("debug", false, "", "").apply(ALL);

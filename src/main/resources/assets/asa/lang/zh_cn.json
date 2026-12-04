@@ -227,6 +227,8 @@
   "asa.config.all.comment.disableClientLightUpdate": "大量方块更新时能显著提高帧数",
   "asa.config.all.name.enableAutoBlockRestrokEnderChestSupport": "自动盒子补货末影箱取货支持",
   "asa.config.all.comment.enableAutoBlockRestrokEnderChestSupport": "潜影盒补货末影箱取货支持",
+  "asa.config.all.name.tapHideFake": "TAP菜单过滤假人",
+  "asa.config.all.comment.tapHideFake": "开启后TAP菜单将不会显示延迟为0的玩家",
   "asa.checkupdate.available": "Ciallo～(∠・ω< )⌒★ 有更新可用 新版本: %s 当前版本: %s (点此更新)",
   "asa.opts.ifv.low": "永远可见(低性能)",
   "asa.opts.ifv.mid": "无物品时可见(平衡)",

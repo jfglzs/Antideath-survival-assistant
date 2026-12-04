@@ -58,7 +58,7 @@
     "feature.functions.forceBlockBreakCoolDown.MultiPlayerGameMode_Mixin",
     "feature.functions.forceUseFireWork.Minecraft_Mixin",
     "feature.functions.mountLoggersOnMiniHud.ClientPacketListener_Accessor_Mixin",
-    "feature.functions.tabFilter.PlayerTabOverlay_Mixin",
+    "feature.functions.tabModifies.PlayerTabOverlay_Mixin",
     "feature.optimizations.asyncLitematicLoad.GuiBase_Mixin",
     "feature.optimizations.asyncLitematicLoad.GuiSchematicLoad_Mixin",
     "feature.optimizations.optEntityLight.EntityRenderer_Mixin",
