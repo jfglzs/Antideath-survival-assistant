@@ -1,4 +1,4 @@
-package io.github.jfglzs.asa.feature.slientFirework;
+package io.github.jfglzs.asa.feature.slientItem;
 
 import io.github.jfglzs.asa.config.Configs;
 import io.github.jfglzs.asa.utils.MCUtils;
@@ -10,22 +10,22 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 
 import java.util.List;
 
-public class SilentFireWorkHelper {
-    private static final Item FIREWORK_ITEM = Items.FIREWORK_ROCKET;
+public class SilentItemHelper {
     private static final InteractionHand HAND = InteractionHand.MAIN_HAND;
+    private static Item target;
 
     private static boolean isOpeningBox = false;
 
-    //~ if >=26.1 'ClickType' -> 'ContainerInput' {
-    public static void trigger() {
-        LocalPlayer player = MCUtils.getLocalPlayer();
+    //~ if >= 26.1 'ClickType' -> 'ContainerInput' {
+    public static void trigger(Item item) {
+        target = item;
 
-        List<Integer> hotbar = PlayerUtils.getAllItemIndex(0, 8, s1 -> s1.is(FIREWORK_ITEM));
-        List<Integer> inventory = PlayerUtils.getAllItemIndex(9, 36, s1 -> s1.is(FIREWORK_ITEM));
+        LocalPlayer player = MCUtils.getLocalPlayer();
+        List<Integer> hotbar = PlayerUtils.getAllItemIndex(0, 8, s1 -> s1.is(target));
+        List<Integer> inventory = PlayerUtils.getAllItemIndex(9, 36, s1 -> s1.is(target));
         int selectedSlot = PlayerUtils.getSelectedSlot();
 
         if (! hotbar.isEmpty()) {
@@ -44,8 +44,8 @@ public class SilentFireWorkHelper {
             PlayerUtils.useItem(player, HAND);
             PlayerUtils.clickSlot(player.inventoryMenu.containerId, willSwitch, 0, net.minecraft.world.inventory.ContainerInput.SWAP, player);
         }
-        else if (Configs.Functions.SILENT_FIREWORK_BOX_RESTROCK.getBooleanValue()) {
-            isOpeningBox = ShulkerUtils.findBoxToOpen(FIREWORK_ITEM);
+        else if (Configs.Functions.SILENT_FIREWORK_OR_PEARL_BOX_RESTROCK.getBooleanValue()) {
+            isOpeningBox = ShulkerUtils.findBoxToOpen(target);
         }
     }
 
@@ -56,13 +56,14 @@ public class SilentFireWorkHelper {
             int containerId = menu.containerId;
 
             for (Slot slot : menu.slots) {
-                if (slot.getItem().is(FIREWORK_ITEM)) {
+                if (slot.getItem().is(target)) {
                     PlayerUtils.clickSlot(containerId, slot.index, 0, ContainerInput.QUICK_MOVE, player);
-                    PlayerUtils.useItem(player, HAND);
+                    trigger(target);
                     break;
                 }
             }
 
+            isOpeningBox = false;
             PlayerUtils.closeContainer();
         }
     }

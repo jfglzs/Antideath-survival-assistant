@@ -8,10 +8,11 @@ import io.github.jfglzs.asa.AsaMod;
 import io.github.jfglzs.asa.feature.autoWasteClean.AutoWasteCleanProcessor;
 import io.github.jfglzs.asa.feature.boxSplitter.BoxSplitter;
 import io.github.jfglzs.asa.feature.fakePlayerKillAura.FakePlayerKillAura;
-import io.github.jfglzs.asa.feature.slientFirework.SilentFireWorkHelper;
+import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import io.github.jfglzs.asa.utils.ChatHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.PlayerUtils;
+import net.minecraft.world.item.Items;
 
 import static io.github.jfglzs.asa.config.Configs.*;
 
@@ -51,8 +52,12 @@ public class HotkeysCallback implements IHotkeyCallback {
             BoxSplitter.addTask(PlayerUtils.getPlayerMainHandStack());
             return true;
         }
-        else  if (key == Functions.SILENT_FIREWORK.getKeybind()) {
-            SilentFireWorkHelper.trigger();
+        else if (key == Functions.SILENT_FIREWORK.getKeybind()) {
+            SilentItemHelper.trigger(Items.FIREWORK_ROCKET);
+            return true;
+        }
+        else if (key == Functions.SILENT_ENDER_PEARL.getKeybind()) {
+            SilentItemHelper.trigger(Items.ENDER_PEARL);
             return true;
         }
         return false;

@@ -133,7 +133,8 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed FAKE_PLAYER_TELEPORT_MENU = new ConfigBooleanHotkeyed("spectatorTelePortMenu", false, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed TAP_HIDE_FAKE = new ConfigBooleanHotkeyed("tapHideFake", false, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey SILENT_FIREWORK = new ConfigHotkey("silentFirework", "", "").apply(ALL);
-        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SILENT_FIREWORK_BOX_RESTROCK = new ConfigBooleanHotkeyed("silentFireWorkBoxRestrock", false, "", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey SILENT_ENDER_PEARL = new ConfigHotkey("silentEnderPearl", "", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SILENT_FIREWORK_OR_PEARL_BOX_RESTROCK = new ConfigBooleanHotkeyed("silentFireWorkOrPearlBoxRestrock", false, "", "").apply(ALL);
 
     }
 
