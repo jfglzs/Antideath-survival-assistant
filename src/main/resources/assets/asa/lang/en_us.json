@@ -231,6 +231,8 @@
   "asa.config.all.comment.tapHideFake": "tapHideFake",
   "asa.config.all.name.silentFirework": "silentFirework",
   "asa.config.all.comment.silentFirework": "silentFirework",
+  "asa.config.all.name.silentFireWorkBoxRestrock": "silentFireWorkBoxRestrock",
+  "asa.config.all.comment.silentFireWorkBoxRestrock": "silentFireWorkBoxRestrock",
   "asa.checkupdate.available": "Ciallo～(∠・ω< )⌒★ Update available new version: %s current version: %s",
   "asa.opts.ifv.low": "Always Visible (Low Performance)",
   "asa.opts.ifv.mid": "Visible When Empty (Balanced)",

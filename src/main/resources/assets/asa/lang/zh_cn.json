@@ -231,6 +231,8 @@
   "asa.config.all.comment.tapHideFake": "开启后TAP菜单将不会显示延迟为0的玩家",
   "asa.config.all.name.silentFirework": "触发静默烟花",
   "asa.config.all.comment.silentFirework": "按下指定快捷键后会触发静默烟花",
+  "asa.config.all.name.silentFireWorkBoxRestrock": "静默烟花潜影盒补货支持",
+  "asa.config.all.comment.silentFireWorkBoxRestrock": "静默烟花潜影盒补货支持",
   "asa.checkupdate.available": "Ciallo～(∠・ω< )⌒★ 有更新可用 新版本: %s 当前版本: %s (点此更新)",
   "asa.opts.ifv.low": "永远可见(低性能)",
   "asa.opts.ifv.mid": "无物品时可见(平衡)",

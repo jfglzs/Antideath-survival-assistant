@@ -44,7 +44,7 @@ public class SilentFireWorkHelper {
             PlayerUtils.useItem(player, HAND);
             PlayerUtils.clickSlot(player.inventoryMenu.containerId, willSwitch, 0, net.minecraft.world.inventory.ContainerInput.SWAP, player);
         }
-        else if (Configs.Functions.AUTO_BOX_RESTROKE.getBooleanValue()) {
+        else if (Configs.Functions.SILENT_FIREWORK_BOX_RESTROCK.getBooleanValue()) {
             isOpeningBox = ShulkerUtils.findBoxToOpen(FIREWORK_ITEM);
         }
     }
