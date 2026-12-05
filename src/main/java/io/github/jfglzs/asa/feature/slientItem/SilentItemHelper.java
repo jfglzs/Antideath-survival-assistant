@@ -7,7 +7,6 @@ import io.github.jfglzs.asa.utils.ShulkerUtils;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 
@@ -57,7 +56,7 @@ public class SilentItemHelper {
 
             for (Slot slot : menu.slots) {
                 if (slot.getItem().is(target)) {
-                    PlayerUtils.clickSlot(containerId, slot.index, 0, ContainerInput.QUICK_MOVE, player);
+                    PlayerUtils.clickSlot(containerId, slot.index, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
                     trigger(target);
                     break;
                 }
