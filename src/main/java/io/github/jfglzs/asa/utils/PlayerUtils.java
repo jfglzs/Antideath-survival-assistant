@@ -31,6 +31,25 @@ public class PlayerUtils {
         //~}
     }
 
+    public static int getSelectedSlot() {
+        LocalPlayer player = MCUtils.getLocalPlayer();
+        if (player == null)
+            return - 1;
+        else {
+            //~ if <= 1.21.4 '.getSelectedSlot()' -> '.selected' {
+            return player.getInventory().getSelectedSlot();
+            //~}
+        }
+    }
+
+    public static void setSelectedSlot(int slot) {
+        LocalPlayer player = MCUtils.getLocalPlayer();
+        //~ if <= 1.21.4 '.setSelectedSlot(slot)' -> '.selected = slot' {
+        player.getInventory().setSelectedSlot(slot);
+        //~}
+
+    }
+
     public static ItemStack getItemStack(int slotIndex) {
         Player player = MCUtils.getLocalPlayer();
         return player == null ? ItemStack.EMPTY : player.getInventory().getItem(slotIndex);
@@ -137,6 +156,14 @@ public class PlayerUtils {
             //?} else {
             /*mc.gameMode.interact(player, entity, hand);
              *///?}
+        }
+    }
+
+    public static void useItem(Player player, InteractionHand hand) {
+        Minecraft mc = MCUtils.getMinecraft();
+        var mode = mc.gameMode;
+        if (mode != null && player != null && hand != null) {
+            mode.useItem(player, hand);
         }
     }
 

@@ -229,6 +229,8 @@
   "asa.config.all.comment.enableAutoBlockRestrokEnderChestSupport": "潜影盒补货末影箱取货支持",
   "asa.config.all.name.tapHideFake": "TAP菜单过滤假人",
   "asa.config.all.comment.tapHideFake": "开启后TAP菜单将不会显示延迟为0的玩家",
+  "asa.config.all.name.silentFirework": "触发静默烟花",
+  "asa.config.all.comment.silentFirework": "按下指定快捷键后会触发静默烟花",
   "asa.checkupdate.available": "Ciallo～(∠・ω< )⌒★ 有更新可用 新版本: %s 当前版本: %s (点此更新)",
   "asa.opts.ifv.low": "永远可见(低性能)",
   "asa.opts.ifv.mid": "无物品时可见(平衡)",
@@ -243,7 +245,5 @@
   "asa.asyncLitematicaLoad.start": "[ASA] 开始多线程加载投影 \n 线程数: %s",
   "asa.asyncLitematicaLoad.working": "[ASA] 投影正在加载请等待加载任务执行完成",
   "asa.asyncLitematicaLoad.complete": "[ASA] 加载完成",
-  "asa.asyncLitematicaLoad.err": "[ASA] 原理图加载失败 %s",
-  "asa.config.all.comment.fakeAutoRefresh": "开启后每隔一段时间会向服务端(LMS)请求数据",
-  "asa.config.all.name.fakeAutoRefresh": "假人取货自动查询"
+  "asa.asyncLitematicaLoad.err": "[ASA] 原理图加载失败 %s"
 }

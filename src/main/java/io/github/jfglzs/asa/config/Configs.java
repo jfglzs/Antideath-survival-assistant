@@ -132,6 +132,8 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed USE_SIGN_RUN_COMMAND = new ConfigBooleanHotkeyed("useSignRunCommand", false, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed FAKE_PLAYER_TELEPORT_MENU = new ConfigBooleanHotkeyed("spectatorTelePortMenu", false, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed TAP_HIDE_FAKE = new ConfigBooleanHotkeyed("tapHideFake", false, "", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey SILENT_FIREWORK = new ConfigHotkey("silentFirework", "", "").apply(ALL);
+
     }
 
     @Config public static final ConfigBooleanHotkeyed DEBUG = new ConfigBooleanHotkeyed("debug", false, "", "").apply(ALL);

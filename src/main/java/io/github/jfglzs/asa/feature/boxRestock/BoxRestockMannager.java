@@ -41,10 +41,7 @@ public class BoxRestockMannager {
                     if (slotIndex >= 54 && slotIndex <= 62)
                         continue;
 
-                    //~ if >= 1.21.5 'selected' -> 'getSelectedSlot()' {
-                    int currentSlot = context.hand == InteractionHand.MAIN_HAND ? player.getInventory()
-                                                                                        .getSelectedSlot() + 54 : 45;
-                    //~}
+                    int currentSlot = context.hand == InteractionHand.MAIN_HAND ? PlayerUtils.getSelectedSlot() + 54 : 45;
 
                     if (currentSlot == 45) {
                         PlayerUtils.clickSlot(containerId, slotIndex, 40, ContainerInput.SWAP, player);

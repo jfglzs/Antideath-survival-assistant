@@ -15,6 +15,7 @@ import io.github.jfglzs.asa.feature.boxSplitter.BoxSplitter;
 import io.github.jfglzs.asa.feature.creeperWarn.CreeperCheckClient;
 import io.github.jfglzs.asa.feature.lowHealthSendCommandOrChat.LowHealthSendCommandOrChat;
 import io.github.jfglzs.asa.feature.optItemFrame.MapItemUpdater;
+import io.github.jfglzs.asa.feature.slientFirework.SilentFireWorkHelper;
 import io.github.jfglzs.asa.feature.useSignRunCommand.UseSignRunCommand;
 import io.github.jfglzs.asa.render.RemainingItemRender;
 import io.github.jfglzs.asa.utils.*;
@@ -94,6 +95,6 @@ public class AsaMod implements ClientModInitializer {
     }
 
     public static void test() {
-        ShulkerUtils.open(1);
+        SilentFireWorkHelper.trigger();
     }
 }

@@ -8,6 +8,7 @@ import io.github.jfglzs.asa.AsaMod;
 import io.github.jfglzs.asa.feature.autoWasteClean.AutoWasteCleanProcessor;
 import io.github.jfglzs.asa.feature.boxSplitter.BoxSplitter;
 import io.github.jfglzs.asa.feature.fakePlayerKillAura.FakePlayerKillAura;
+import io.github.jfglzs.asa.feature.slientFirework.SilentFireWorkHelper;
 import io.github.jfglzs.asa.utils.ChatHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.PlayerUtils;
@@ -48,6 +49,10 @@ public class HotkeysCallback implements IHotkeyCallback {
         }
         else if (key == Functions.TRIGGER_BOX_SPLITTER.getKeybind()) {
             BoxSplitter.addTask(PlayerUtils.getPlayerMainHandStack());
+            return true;
+        }
+        else  if (key == Functions.SILENT_FIREWORK.getKeybind()) {
+            SilentFireWorkHelper.trigger();
             return true;
         }
         return false;
