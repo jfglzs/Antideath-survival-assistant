@@ -42,7 +42,7 @@ public class BoxSplitter {
         itemToSplit = stack.copy();
     }
 
-    public static void run() {
+    public static void processBoxScreen() {
         if (! isRunning || itemToSplit.isEmpty())
             return;
 

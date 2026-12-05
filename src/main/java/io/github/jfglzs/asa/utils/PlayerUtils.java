@@ -63,7 +63,7 @@ public class PlayerUtils {
         List<Integer> results = new ArrayList<>();
         Inventory inventory = MCUtils.getLocalPlayer().getInventory();
 
-        for (int i = minIndex; i < maxIndex; i++) {
+        for (int i = minIndex; i <= maxIndex; i++) {
             ItemStack stack = inventory.getItem(i);
             if (filter.test(stack))
                 results.add(i);

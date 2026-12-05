@@ -19,7 +19,7 @@ import net.minecraft.world.item.ItemStack;
 public class BoxRestockMannager {
     public static BoxRestockContext context = null;
 
-    public static void run() {
+    public static void processBoxScreen() {
         if (Mods.quickshulker) {
             process();
         }
