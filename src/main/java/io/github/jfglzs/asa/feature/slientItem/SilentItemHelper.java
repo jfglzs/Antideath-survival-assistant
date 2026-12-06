@@ -15,11 +15,13 @@ import java.util.List;
 public class SilentItemHelper {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
     public static boolean isOpeningBox = false;
+    public static boolean shouldReturn = false;
     private static Item target;
 
     //~ if >=26.1 'ClickType' -> 'ContainerInput' {
-    public static void trigger(Item item) {
+    public static void trigger(Item item, boolean bl) {
         target = item;
+        shouldReturn = bl;
 
         LocalPlayer player = MCUtils.getLocalPlayer();
         List<Integer> hotbar = PlayerUtils.getAllItemIndex(0, 8, s1 -> s1.is(target));
@@ -28,23 +30,27 @@ public class SilentItemHelper {
 
         if (! hotbar.isEmpty()) {
             int willSelected = hotbar.getFirst();
-            if (willSelected == selectedSlot)
+            if (willSelected == selectedSlot && ! shouldReturn)
                 PlayerUtils.useItem(player, MAIN);
             else {
                 PlayerUtils.setSelectedSlot(willSelected);
-                PlayerUtils.useItem(player, MAIN);
-                PlayerUtils.setSelectedSlot(selectedSlot);
+                if (shouldReturn) {
+                    PlayerUtils.useItem(player, MAIN);
+                    PlayerUtils.setSelectedSlot(selectedSlot);
+                }
             }
         }
         else if (! inventory.isEmpty()) {
             int willSwitch = inventory.getFirst();
             int containerId = player.inventoryMenu.containerId;
             PlayerUtils.clickSlot(containerId, willSwitch, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
-            PlayerUtils.useItem(player, MAIN);
-            PlayerUtils.clickSlot(containerId, willSwitch, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+            if (shouldReturn) {
+                PlayerUtils.useItem(player, MAIN);
+                PlayerUtils.clickSlot(containerId, willSwitch, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+            }
 
         }
-        else if (Configs.Functions.SILENT_FIREWORK_OR_PEARL_BOX_RESTROCK.getBooleanValue()) {
+        else if (Configs.Functions.SILENT_ITEM_RESTROCK.getBooleanValue()) {
             isOpeningBox = ShulkerUtils.findBoxToOpen(target);
         }
     }
@@ -59,16 +65,20 @@ public class SilentItemHelper {
             for (Slot slot : menu.slots) {
                 if (slot.getItem().is(target)) {
                     PlayerUtils.clickSlot(containerId, slot.index, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
-                    PlayerUtils.useItem(player, MAIN);
-                    PlayerUtils.clickSlot(containerId, slot.index, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+                    if (shouldReturn) {
+                        PlayerUtils.useItem(player, MAIN);
+                        PlayerUtils.clickSlot(containerId, slot.index, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+                    }
                     break;
                 }
             }
 
-            isOpeningBox = false;
             PlayerUtils.closeContainer();
             //刷新数据
-            PlayerUtils.clickSlot(player.inventoryMenu.containerId, selectedSlot, 0, net.minecraft.world.inventory.ContainerInput.PICKUP_ALL, player);
+            if (shouldReturn)
+                PlayerUtils.clickSlot(player.inventoryMenu.containerId, selectedSlot, 0, net.minecraft.world.inventory.ContainerInput.PICKUP_ALL, player);
+            isOpeningBox = false;
+            shouldReturn = false;
         }
     }
     //~}

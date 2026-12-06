@@ -134,7 +134,9 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed TAP_HIDE_FAKE = new ConfigBooleanHotkeyed("tapHideFake", false, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey SILENT_FIREWORK = new ConfigHotkey("silentFirework", "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey SILENT_ENDER_PEARL = new ConfigHotkey("silentEnderPearl", "", "").apply(ALL);
-        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SILENT_FIREWORK_OR_PEARL_BOX_RESTROCK = new ConfigBooleanHotkeyed("silentFireWorkOrPearlBoxRestrock", false, "", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey TRIGGER_SILENT_ITEM_OUT = new ConfigHotkey("triggerItemSilentTakeOut", "", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigString SILENT_ITEM_OUT_ITEM_ID = new ConfigString("itemSilentTakeOutItem", "minecraft:air", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SILENT_ITEM_RESTROCK = new ConfigBooleanHotkeyed("silentItemBoxRestrock", false, "", "").apply(ALL);
 
     }
 
@@ -144,7 +146,6 @@ public class Configs implements IConfigHandler {
     private static final String FILE_PATH = "./config/" + AsaMod.MOD_ID + ".json";
     private static final File CONFIG_DIR = new File("./config");
     public static boolean shouldDisableTitle = false;
-    public static boolean lockCreativeScreen = false;
 
     public static void switchMode(ConfigOptionList option) {
         option.setOptionListValue(option.getOptionListValue().cycle(true));

@@ -12,6 +12,7 @@ import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import io.github.jfglzs.asa.utils.ChatHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.PlayerUtils;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 import static io.github.jfglzs.asa.config.Configs.*;
@@ -53,11 +54,17 @@ public class HotkeysCallback implements IHotkeyCallback {
             return true;
         }
         else if (key == Functions.SILENT_FIREWORK.getKeybind()) {
-            SilentItemHelper.trigger(Items.FIREWORK_ROCKET);
+            SilentItemHelper.trigger(Items.FIREWORK_ROCKET, true);
             return true;
         }
         else if (key == Functions.SILENT_ENDER_PEARL.getKeybind()) {
-            SilentItemHelper.trigger(Items.ENDER_PEARL);
+            SilentItemHelper.trigger(Items.ENDER_PEARL, true);
+            return true;
+        }
+        else if (key == Functions.TRIGGER_SILENT_ITEM_OUT.getKeybind()) {
+            String itemID = Functions.SILENT_ITEM_OUT_ITEM_ID.getStringValue();
+            Item item = MCUtils.getItem(itemID);
+            if (item != Items.AIR) SilentItemHelper.trigger(item, false);
             return true;
         }
         return false;

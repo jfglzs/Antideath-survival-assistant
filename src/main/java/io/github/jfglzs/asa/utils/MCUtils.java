@@ -80,6 +80,20 @@ public class MCUtils {
         //~}
     }
 
+        public static Item getItem(String blockID) {
+        String id = blockID;
+        if (id.contains("minecraft"))
+            id = id.replace("minecraft:", "");
+        //? if >= 1.21.11 {
+        var identifier = Identifier.withDefaultNamespace(id);
+        //?} else {
+        /*var identifier = ResourceLocation.withDefaultNamespace(id);
+         *///?}
+        //~ if <=1.21.1 '.getValue(' -> '.get(' {
+        return BuiltInRegistries.ITEM.getValue(identifier);
+        //~}
+    }
+
     public static Screen getScreen() {
         //~ if >= 26.2 '.screen' -> '.gui.screen()' {
         return MC.gui.screen();
