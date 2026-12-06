@@ -7,6 +7,8 @@ import io.github.jfglzs.asa.utils.PlayerUtils;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -16,8 +18,11 @@ public class MapItemUpdater {
             for (InteractionHand hand : InteractionHand.values())
                 update(PlayerUtils.getPlayerHandStack(hand));
 
-            for (ItemStack stack : PlayerUtils.getInventory())
-                update(stack);
+            LocalPlayer player = MCUtils.getLocalPlayer();
+            if (player != null) {
+                for (Slot slot : player.containerMenu.slots)
+                    update(slot.getItem());
+            }
         }
     }
 
