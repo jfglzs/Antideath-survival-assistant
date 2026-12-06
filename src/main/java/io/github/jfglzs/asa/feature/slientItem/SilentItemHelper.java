@@ -14,12 +14,10 @@ import java.util.List;
 
 public class SilentItemHelper {
     private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
-    private static final InteractionHand OFF = InteractionHand.OFF_HAND;
+    public static boolean isOpeningBox = false;
     private static Item target;
 
-    public static boolean isOpeningBox = false;
-
-    //~ if >= 26.1 'ClickType' -> 'ContainerInput' {
+    //~ if >=26.1 'ClickType' -> 'ContainerInput' {
     public static void trigger(Item item) {
         target = item;
 
@@ -41,9 +39,10 @@ public class SilentItemHelper {
         else if (! inventory.isEmpty()) {
             int willSwitch = inventory.getFirst();
             int containerId = player.inventoryMenu.containerId;
-            PlayerUtils.clickSlot(containerId, willSwitch, 40, net.minecraft.world.inventory.ContainerInput.SWAP, player);
-            PlayerUtils.useItem(player, OFF);
-            PlayerUtils.clickSlot(containerId, willSwitch, 40, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+            PlayerUtils.clickSlot(containerId, willSwitch, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+            PlayerUtils.useItem(player, MAIN);
+            PlayerUtils.clickSlot(containerId, willSwitch, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+
         }
         else if (Configs.Functions.SILENT_FIREWORK_OR_PEARL_BOX_RESTROCK.getBooleanValue()) {
             isOpeningBox = ShulkerUtils.findBoxToOpen(target);
@@ -55,17 +54,21 @@ public class SilentItemHelper {
             LocalPlayer player = MCUtils.getLocalPlayer();
             var menu = boxScreen.getMenu();
             int containerId = menu.containerId;
+            int selectedSlot = PlayerUtils.getSelectedSlot();
 
             for (Slot slot : menu.slots) {
                 if (slot.getItem().is(target)) {
-                    PlayerUtils.clickSlot(containerId, slot.index, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, player);
-                    trigger(target);
+                    PlayerUtils.clickSlot(containerId, slot.index, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+                    PlayerUtils.useItem(player, MAIN);
+                    PlayerUtils.clickSlot(containerId, slot.index, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
                     break;
                 }
             }
 
             isOpeningBox = false;
             PlayerUtils.closeContainer();
+            //刷新数据
+            PlayerUtils.clickSlot(player.inventoryMenu.containerId, selectedSlot, 0, net.minecraft.world.inventory.ContainerInput.PICKUP_ALL, player);
         }
     }
     //~}

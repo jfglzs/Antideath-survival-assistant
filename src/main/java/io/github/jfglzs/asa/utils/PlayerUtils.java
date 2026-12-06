@@ -130,9 +130,8 @@ public class PlayerUtils {
 
     public static void closeContainer() {
         LocalPlayer player = MCUtils.getLocalPlayer();
-        if (player != null) {
+        if (player != null)
             player.closeContainer();
-        }
     }
 
     //~ if >=26.1 'ClickType' -> 'ContainerInput' {
