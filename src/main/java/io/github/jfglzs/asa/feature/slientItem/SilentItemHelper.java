@@ -13,10 +13,11 @@ import net.minecraft.world.item.Item;
 import java.util.List;
 
 public class SilentItemHelper {
-    private static final InteractionHand HAND = InteractionHand.MAIN_HAND;
+    private static final InteractionHand MAIN = InteractionHand.MAIN_HAND;
+    private static final InteractionHand OFF = InteractionHand.OFF_HAND;
     private static Item target;
 
-    private static boolean isOpeningBox = false;
+    public static boolean isOpeningBox = false;
 
     //~ if >= 26.1 'ClickType' -> 'ContainerInput' {
     public static void trigger(Item item) {
@@ -30,18 +31,19 @@ public class SilentItemHelper {
         if (! hotbar.isEmpty()) {
             int willSelected = hotbar.getFirst();
             if (willSelected == selectedSlot)
-                PlayerUtils.useItem(player, HAND);
+                PlayerUtils.useItem(player, MAIN);
             else {
                 PlayerUtils.setSelectedSlot(willSelected);
-                PlayerUtils.useItem(player, HAND);
+                PlayerUtils.useItem(player, MAIN);
                 PlayerUtils.setSelectedSlot(selectedSlot);
             }
         }
         else if (! inventory.isEmpty()) {
             int willSwitch = inventory.getFirst();
-            PlayerUtils.clickSlot(player.inventoryMenu.containerId, willSwitch, 0, net.minecraft.world.inventory.ContainerInput.SWAP, player);
-            PlayerUtils.useItem(player, HAND);
-            PlayerUtils.clickSlot(player.inventoryMenu.containerId, willSwitch, 0, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+            int containerId = player.inventoryMenu.containerId;
+            PlayerUtils.clickSlot(containerId, willSwitch, 40, net.minecraft.world.inventory.ContainerInput.SWAP, player);
+            PlayerUtils.useItem(player, OFF);
+            PlayerUtils.clickSlot(containerId, willSwitch, 40, net.minecraft.world.inventory.ContainerInput.SWAP, player);
         }
         else if (Configs.Functions.SILENT_FIREWORK_OR_PEARL_BOX_RESTROCK.getBooleanValue()) {
             isOpeningBox = ShulkerUtils.findBoxToOpen(target);

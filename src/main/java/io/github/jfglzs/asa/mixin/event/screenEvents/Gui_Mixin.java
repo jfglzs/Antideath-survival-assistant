@@ -3,6 +3,7 @@ package io.github.jfglzs.asa.mixin.event.screenEvents;
 //? if >= 26.2 {
 import io.github.jfglzs.asa.events.OpenScreenEvent;
 import io.github.jfglzs.asa.feature.boxRestock.BoxRestockMannager;
+import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
@@ -19,7 +20,7 @@ public class Gui_Mixin {
             cancellable = true
     )
     private void setScreen(Screen screen, CallbackInfo ci) {
-        if (screen instanceof ShulkerBoxScreen & BoxRestockMannager.context != null) ci.cancel();
+        if (screen instanceof ShulkerBoxScreen && (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox)) ci.cancel();
         OpenScreenEvent.INSTANCE.update(screen);
     }
 }
