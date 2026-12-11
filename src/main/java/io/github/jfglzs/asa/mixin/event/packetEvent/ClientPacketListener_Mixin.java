@@ -16,8 +16,8 @@ public class ClientPacketListener_Mixin {
             at = @At("TAIL")
     )
     private void handleContainerContent(CallbackInfo ci) {
-        SilentItemHelper.processBoxScreen();
         BoxRestockMannager.processBoxScreen();
+        SilentItemHelper.processBoxScreen();
         BoxSplitter.processBoxScreen();
     }
 }

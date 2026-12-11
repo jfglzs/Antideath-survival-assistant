@@ -9,6 +9,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
@@ -30,8 +31,11 @@ public class SilentItemHelper {
 
         if (! hotbar.isEmpty()) {
             int willSelected = hotbar.getFirst();
-            if (willSelected == selectedSlot && ! shouldReturn)
-                PlayerUtils.useItem(player, MAIN);
+            if (willSelected == selectedSlot) {
+                if (! shouldReturn) {
+                    PlayerUtils.useItem(player, MAIN);
+                }
+            }
             else {
                 PlayerUtils.setSelectedSlot(willSelected);
                 if (shouldReturn) {
@@ -77,6 +81,7 @@ public class SilentItemHelper {
             //刷新数据
             if (shouldReturn)
                 PlayerUtils.clickSlot(player.inventoryMenu.containerId, selectedSlot, 0, net.minecraft.world.inventory.ContainerInput.PICKUP_ALL, player);
+
             isOpeningBox = false;
             shouldReturn = false;
         }

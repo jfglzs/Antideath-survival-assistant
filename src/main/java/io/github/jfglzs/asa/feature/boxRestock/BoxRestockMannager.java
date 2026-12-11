@@ -4,6 +4,7 @@ package io.github.jfglzs.asa.feature.boxRestock;
 
 import fi.dy.masa.malilib.util.InventoryUtils;
 import io.github.jfglzs.asa.config.Configs;
+import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.Mods;
 import io.github.jfglzs.asa.utils.PlayerUtils;
@@ -26,7 +27,7 @@ public class BoxRestockMannager {
     }
 
     public static void process() {
-        if (! Configs.Functions.AUTO_BOX_RESTROKE.getBooleanValue() || context == null || ! PlayerUtils.isSurvivalMode())
+        if (! Configs.Functions.AUTO_BOX_RESTROKE.getBooleanValue() || context == null || ! PlayerUtils.isSurvivalMode() || SilentItemHelper.isOpeningBox)
             return;
 
         if (MCUtils.getScreen() instanceof AbstractContainerScreen<?> boxScreen) {
