@@ -3,6 +3,7 @@ package io.github.jfglzs.asa.config;
 import fi.dy.masa.malilib.config.options.ConfigHotkey;
 import fi.dy.masa.malilib.hotkeys.IHotkeyCallback;
 import fi.dy.masa.malilib.hotkeys.IKeybind;
+import fi.dy.masa.malilib.hotkeys.IKeyboardInputHandler;
 import fi.dy.masa.malilib.hotkeys.KeyAction;
 import io.github.jfglzs.asa.AsaMod;
 import io.github.jfglzs.asa.feature.autoWasteClean.AutoWasteCleanProcessor;
@@ -12,12 +13,13 @@ import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import io.github.jfglzs.asa.utils.ChatHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.PlayerUtils;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 import static io.github.jfglzs.asa.config.Configs.*;
 
-public class HotkeysCallback implements IHotkeyCallback {
+public class HotkeysCallback implements IHotkeyCallback, IKeyboardInputHandler {
     public static void init() {
         HotkeysCallback hotkeysCallback = new HotkeysCallback();
 

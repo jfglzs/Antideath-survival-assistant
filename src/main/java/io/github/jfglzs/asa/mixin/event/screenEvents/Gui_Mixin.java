@@ -1,6 +1,7 @@
 package io.github.jfglzs.asa.mixin.event.screenEvents;
 
 //? if >= 26.2 {
+import io.github.jfglzs.asa.AsaMod;
 import io.github.jfglzs.asa.events.OpenScreenEvent;
 import io.github.jfglzs.asa.feature.boxRestock.BoxRestockMannager;
 import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
@@ -17,11 +18,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class Gui_Mixin {
     @Inject(
             method = "setScreen",
-            at = @At("TAIL"),
+            at = @At("HEAD"),
             cancellable = true
     )
     private void setScreen(Screen screen, CallbackInfo ci) {
-        if (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox)
+        if (screen instanceof AbstractContainerScreen<?> && (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox))
             ci.cancel();
         OpenScreenEvent.INSTANCE.update(screen);
     }

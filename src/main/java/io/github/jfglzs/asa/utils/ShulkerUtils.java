@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 public class ShulkerUtils {
     public static void open(int index) {
@@ -17,10 +18,7 @@ public class ShulkerUtils {
         ChatHelper.actionBar(ChatHelper.c("r 未安装快捷潜影盒"));
     }
 
-    public static boolean findBoxToOpen(ItemStack stack) {
-        if (stack == null || stack.isEmpty())
-            return false;
-
+    public static boolean findBoxToOpen(Predicate<ItemStack> filter) {
         List<Integer> boxes = PlayerUtils.getAllBoxIndex(9, 36);
 
         for (int index : boxes) {
@@ -28,7 +26,7 @@ public class ShulkerUtils {
             if (PlayerUtils.isBoxEmpty(boxStack))
                 continue;
             for (ItemStack boxItemStack : PlayerUtils.getBoxItemStacks(boxStack)) {
-                if (InventoryUtils.areStacksEqualIgnoreDurability(stack, boxItemStack)) {
+                if (filter.test(boxItemStack)) {
                     ShulkerUtils.open(index);
                     return true;
                 }
@@ -39,7 +37,13 @@ public class ShulkerUtils {
     }
 
     public static boolean findBoxToOpen(Item item) {
-        return findBoxToOpen(new ItemStack(item));
+        return findBoxToOpen(itemStack -> itemStack.is(item));
+    }
+
+    public static boolean findBoxToOpen(ItemStack item) {
+        if (item == null || item.isEmpty())
+            return false;
+        return findBoxToOpen(itemStack -> InventoryUtils.areStacksEqualIgnoreDurability(itemStack, item));
     }
 
 

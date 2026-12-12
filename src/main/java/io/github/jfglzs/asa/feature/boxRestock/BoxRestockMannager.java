@@ -8,10 +8,9 @@ import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.Mods;
 import io.github.jfglzs.asa.utils.PlayerUtils;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
@@ -30,8 +29,7 @@ public class BoxRestockMannager {
         if (! Configs.Functions.AUTO_BOX_RESTROKE.getBooleanValue() || context == null || ! PlayerUtils.isSurvivalMode() || SilentItemHelper.isOpeningBox)
             return;
 
-        if (MCUtils.getScreen() instanceof AbstractContainerScreen<?> boxScreen) {
-            var menu = boxScreen.getMenu();
+        if (MCUtils.getLocalPlayer().containerMenu instanceof AbstractContainerMenu menu) {
             ItemStack stackHand = context.stackHand;
             for (Slot slot : menu.slots) {
                 ItemStack slotItem = slot.getItem();

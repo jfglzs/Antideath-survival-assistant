@@ -5,7 +5,7 @@ import io.github.jfglzs.asa.feature.boxRestock.BoxRestockMannager;
 import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,10 +15,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class Minecraft_Mixin {
     @Inject(
             method = {"setScreen", "setScreenAndShow"},
-            at = @At("TAIL")
+            at = @At("TAIL"),
+            cancellable = true
     )
     private void setScreen(Screen screen, CallbackInfo ci) {
-        if (screen instanceof ShulkerBoxScreen && (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox)) ci.cancel();
+        if (screen instanceof AbstractContainerScreen && (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox))
+            ci.cancel();
         OpenScreenEvent.INSTANCE.update(screen);
     }
 }

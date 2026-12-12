@@ -38,7 +38,6 @@
     "requireAnnotations": true
   },
   "client": [
-    "event.screenEvents.ClientPacketListener_Mixin",
     "event.screenEvents.Gui_Mixin",
     "event.screenEvents.Minecraft_Mixin",
     "feature.disables.disableContainerBackGround.AbstractContainerScreen_Mixin",
