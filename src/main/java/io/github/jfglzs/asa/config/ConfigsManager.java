@@ -2,12 +2,10 @@ package io.github.jfglzs.asa.config;
 
 import com.google.common.collect.ImmutableList;
 import fi.dy.masa.malilib.config.IConfigBase;
-import fi.dy.masa.malilib.config.IConfigOptionListEntry;
 import fi.dy.masa.malilib.config.IHotkeyTogglable;
 import fi.dy.masa.malilib.config.options.ConfigBase;
 import fi.dy.masa.malilib.config.options.ConfigBooleanHotkeyed;
 import fi.dy.masa.malilib.config.options.ConfigHotkey;
-import fi.dy.masa.malilib.config.options.ConfigOptionList;
 import io.github.jfglzs.asa.AsaMod;
 import io.github.jfglzs.asa.annotations.Config;
 
@@ -28,10 +26,7 @@ public class ConfigsManager {
     private static final List<IConfigBase> LISTS = new ArrayList<>();
 
     public static void init() {
-        Arrays.stream(Configs.classes)
-              .flatMap(clz -> Arrays.stream(clz.getDeclaredFields()))
-              .filter(field -> field.isAnnotationPresent(Config.class))
-              .forEach(ConfigsManager::addConfig);
+        Arrays.stream(Configs.classes).flatMap(clz -> Arrays.stream(clz.getDeclaredFields())).filter(field -> field.isAnnotationPresent(Config.class)).forEach(ConfigsManager::addConfig);
     }
 
     public static void addConfig(Field field) {

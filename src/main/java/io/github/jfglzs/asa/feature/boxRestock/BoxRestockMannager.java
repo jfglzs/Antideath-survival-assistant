@@ -1,6 +1,6 @@
 package io.github.jfglzs.asa.feature.boxRestock;
 
-//~ if >= 26.1 'ClickType' -> 'ContainerInput' {
+//~ if >=26.1 'ClickType' -> 'ContainerInput' {
 
 import fi.dy.masa.malilib.util.InventoryUtils;
 import io.github.jfglzs.asa.config.Configs;

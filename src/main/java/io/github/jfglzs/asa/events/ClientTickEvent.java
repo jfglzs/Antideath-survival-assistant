@@ -16,11 +16,11 @@ public class ClientTickEvent {
     }
 
     public static void register(IntPredicate condition, Runnable runnable) {
-        tickTasks.add(TickTask.of(condition, client ->  runnable.run()));
+        tickTasks.add(TickTask.of(condition, client -> runnable.run()));
     }
 
     public static void register(Runnable runnable) {
-        tickTasks.add(TickTask.of(i -> true, client ->  runnable.run()));
+        tickTasks.add(TickTask.of(i -> true, client -> runnable.run()));
     }
 
     public static void register(ClientTickCallback callback) {

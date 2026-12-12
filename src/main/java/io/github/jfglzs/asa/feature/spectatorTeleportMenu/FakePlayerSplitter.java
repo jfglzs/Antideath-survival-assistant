@@ -16,7 +16,7 @@ public final class FakePlayerSplitter {
         var connection = Minecraft.getInstance().getConnection();
         var players = connection.getListedOnlinePlayers();
 
-        if (!players.isEmpty())
+        if (! players.isEmpty())
             return players.stream().filter(PlayerUtils::isFakePlayer).toList();
 
         return List.of();
@@ -35,6 +35,6 @@ public final class FakePlayerSplitter {
         if (item == null)
             return true;
 
-        return !PlayerUtils.isFakePlayer(item.getName().getString());
+        return ! PlayerUtils.isFakePlayer(item.getName().getString());
     }
 }

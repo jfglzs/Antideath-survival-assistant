@@ -8,8 +8,8 @@ import fi.dy.masa.malilib.gui.button.IButtonActionListener;
 
 import java.util.List;
 
-
-import static io.github.jfglzs.asa.AsaMod.*;
+import static io.github.jfglzs.asa.AsaMod.MOD_ID_FANCY;
+import static io.github.jfglzs.asa.AsaMod.version;
 
 public class ConfigUi extends GuiConfigsBase {
     private static Tab tab = Tab.ALL;

@@ -4,7 +4,6 @@ import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 
 import java.util.Set;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 public class Event<T> {
     private final Set<Consumer<T>> listeners = new ReferenceOpenHashSet<>();

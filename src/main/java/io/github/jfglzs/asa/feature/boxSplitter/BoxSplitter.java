@@ -2,11 +2,7 @@ package io.github.jfglzs.asa.feature.boxSplitter;
 
 import com.google.common.util.concurrent.RateLimiter;
 import fi.dy.masa.itemscroller.util.InventoryUtils;
-import io.github.jfglzs.asa.utils.ChatHelper;
-import io.github.jfglzs.asa.utils.MCUtils;
-import io.github.jfglzs.asa.utils.Mods;
-import io.github.jfglzs.asa.utils.PlayerUtils;
-import io.github.jfglzs.asa.utils.ShulkerUtils;
+import io.github.jfglzs.asa.utils.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
 import net.minecraft.world.entity.player.Inventory;

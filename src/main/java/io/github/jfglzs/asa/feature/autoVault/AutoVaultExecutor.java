@@ -142,6 +142,8 @@ public class AutoVaultExecutor {
     }
 
     private enum ExecutorState {
-        IDLE(), SPAWNING(), ON_ACTION(),
+        IDLE(),
+        SPAWNING(),
+        ON_ACTION(),
     }
 }

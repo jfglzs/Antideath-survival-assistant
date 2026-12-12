@@ -17,7 +17,7 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 
-//~ if >= 26.1 '.JsonUtils' -> '.data.json.JsonUtils' {
+//~ if >=26.1 '.JsonUtils' -> '.data.json.JsonUtils' {
 import fi.dy.masa.malilib.util.data.json.JsonUtils;
 import io.github.jfglzs.asa.utils.Hardware;
 //~}
@@ -26,6 +26,50 @@ public class Configs implements IConfigHandler {
     public static final Configs INSTANCE = new Configs();
     public static final String ALL = AsaMod.MOD_ID + ".config.all";
     public static final Class<?>[] classes = new Class[]{Functions.class, Disables.class, Commands.class, Optimizations.class, Lists.class, Configs.class};
+    @Config public static final ConfigBooleanHotkeyed DEBUG = new ConfigBooleanHotkeyed("debug", false, "", "").apply(ALL);
+    @Config public static final ConfigHotkey TEST = new ConfigHotkey("触发调试", "", "", "").apply(ALL);
+    private static final String FILE_PATH = "./config/" + AsaMod.MOD_ID + ".json";
+    private static final File CONFIG_DIR = new File("./config");
+    public static boolean shouldDisableTitle = false;
+
+    public static void switchMode(ConfigOptionList option) {
+        option.setOptionListValue(option.getOptionListValue().cycle(true));
+    }
+
+    public static boolean isInList(Object object, List<?> list) {
+        return list.contains(object);
+    }
+
+    public static boolean isInList(String object, ConfigStringList list) {
+        return isInList(object, list.getStrings());
+    }
+
+    @Override
+    public void load() {
+        File settingFile = new File(FILE_PATH);
+        if (settingFile.isFile() && settingFile.exists()) {
+            //~ if <26.1 'settingFile.toPath()' -> 'settingFile' {
+            JsonElement jsonElement = JsonUtils.parseJsonFile(settingFile.toPath());
+            //~}
+            if (jsonElement != null && jsonElement.isJsonObject()) {
+                JsonObject obj = jsonElement.getAsJsonObject();
+                ConfigUtils.readConfigBase(obj, AsaMod.MOD_ID, ConfigsManager.getConfigs(Tab.ALL));
+            }
+        }
+    }
+
+    @Override
+    public void save() {
+        if ((CONFIG_DIR.exists() && CONFIG_DIR.isDirectory()) || CONFIG_DIR.mkdirs()) {
+            JsonObject configRoot = new JsonObject();
+            ConfigUtils.writeConfigBase(configRoot, AsaMod.MOD_ID, ConfigsManager.getConfigs(Tab.ALL));
+            //? if <26.1 {
+            /*JsonUtils.writeJsonToFile(configRoot, new File(FILE_PATH));
+             *///?} else {
+            JsonUtils.writeJsonToFile(configRoot, Path.of(FILE_PATH));
+            //?}
+        }
+    }
 
     public static class Disables {
         @Config(tab = Tab.DISABLES) public static final ConfigBooleanHotkeyed DISABLE_SUBTITLE = new ConfigBooleanHotkeyed("disableSubtitle", false, "", "").apply(ALL);
@@ -141,51 +185,5 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigString SILENT_ITEM_OUT_ITEM_ID = new ConfigString("itemSilentTakeOutItem", "minecraft:air", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SILENT_ITEM_RESTROCK = new ConfigBooleanHotkeyed("silentItemBoxRestrock", false, "", "").apply(ALL);
 
-    }
-
-    @Config public static final ConfigBooleanHotkeyed DEBUG = new ConfigBooleanHotkeyed("debug", false, "", "").apply(ALL);
-    @Config public static final ConfigHotkey TEST = new ConfigHotkey("触发调试", "", "", "").apply(ALL);
-
-    private static final String FILE_PATH = "./config/" + AsaMod.MOD_ID + ".json";
-    private static final File CONFIG_DIR = new File("./config");
-    public static boolean shouldDisableTitle = false;
-
-    public static void switchMode(ConfigOptionList option) {
-        option.setOptionListValue(option.getOptionListValue().cycle(true));
-    }
-
-    public static boolean isInList(Object object, List<?> list) {
-        return list.contains(object);
-    }
-
-    public static boolean isInList(String object, ConfigStringList list) {
-        return isInList(object, list.getStrings());
-    }
-
-    @Override
-    public void load() {
-        File settingFile = new File(FILE_PATH);
-        if (settingFile.isFile() && settingFile.exists()) {
-            //~ if < 26.1 'settingFile.toPath()' -> 'settingFile' {
-            JsonElement jsonElement = JsonUtils.parseJsonFile(settingFile.toPath());
-            //~}
-            if (jsonElement != null && jsonElement.isJsonObject()) {
-                JsonObject obj = jsonElement.getAsJsonObject();
-                ConfigUtils.readConfigBase(obj, AsaMod.MOD_ID, ConfigsManager.getConfigs(Tab.ALL));
-            }
-        }
-    }
-
-    @Override
-    public void save() {
-        if ((CONFIG_DIR.exists() && CONFIG_DIR.isDirectory()) || CONFIG_DIR.mkdirs()) {
-            JsonObject configRoot = new JsonObject();
-            ConfigUtils.writeConfigBase(configRoot, AsaMod.MOD_ID, ConfigsManager.getConfigs(Tab.ALL));
-            //? if < 26.1 {
-            /*JsonUtils.writeJsonToFile(configRoot, new File(FILE_PATH));
-             *///?} else {
-            JsonUtils.writeJsonToFile(configRoot, Path.of(FILE_PATH));
-            //?}
-        }
     }
 }

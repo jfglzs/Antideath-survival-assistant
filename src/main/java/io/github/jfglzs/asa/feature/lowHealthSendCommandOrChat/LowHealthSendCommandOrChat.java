@@ -2,6 +2,7 @@ package io.github.jfglzs.asa.feature.lowHealthSendCommandOrChat;
 
 import com.google.common.util.concurrent.RateLimiter;
 import fi.dy.masa.malilib.config.IConfigOptionListEntry;
+import io.github.jfglzs.asa.config.Configs;
 import io.github.jfglzs.asa.config.options.LowHealthSendMode;
 import io.github.jfglzs.asa.utils.ChatHelper;
 import io.github.jfglzs.asa.utils.CommandUtils;
@@ -9,8 +10,6 @@ import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.PlayerUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
-
-import io.github.jfglzs.asa.config.Configs;
 
 public class LowHealthSendCommandOrChat {
     private static int lastCooldownSeconds = Configs.Functions.LOW_HEALTH_SEND_COOLDOWN.getIntegerValue();

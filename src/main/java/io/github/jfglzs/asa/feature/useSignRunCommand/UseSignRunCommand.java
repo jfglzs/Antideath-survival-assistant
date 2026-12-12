@@ -13,7 +13,6 @@ import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
-
 import java.util.List;
 
 public class UseSignRunCommand {
@@ -25,7 +24,7 @@ public class UseSignRunCommand {
                 return packet;
 
             if (packet instanceof ServerboundUseItemOnPacket itemPacket) {
-                //~ if >= 26.3 'getHitResult()' -> 'hitResult()' {
+                //~ if >=26.3 'getHitResult()' -> 'hitResult()' {
                 BlockHitResult hitResult = itemPacket.getHitResult();
                 //~}
                 LocalPlayer player = MCUtils.getLocalPlayer();
@@ -35,9 +34,9 @@ public class UseSignRunCommand {
                 ClientLevel level = MCUtils.getLevel();
                 BlockEntity entity = level.getBlockEntity(pos);
                 if (entity instanceof SignBlockEntity sign && LIMITER.tryAcquire()) {
-                    //? if >= 26.3 {
+                    //? if >=26.3 {
                     /*List<Component> messages = sign.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT).getMessages(false);
-                    *///?} else {
+                     *///?} else {
                     Component[] messages = sign.getFrontText().getMessages(false);
                     //?}
                     for (Component component : messages) {

@@ -13,11 +13,11 @@ import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import io.github.jfglzs.asa.utils.ChatHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
 import io.github.jfglzs.asa.utils.PlayerUtils;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-import static io.github.jfglzs.asa.config.Configs.*;
+import static io.github.jfglzs.asa.config.Configs.Functions;
+import static io.github.jfglzs.asa.config.Configs.TEST;
 
 public class HotkeysCallback implements IHotkeyCallback, IKeyboardInputHandler {
     public static void init() {
@@ -66,7 +66,8 @@ public class HotkeysCallback implements IHotkeyCallback, IKeyboardInputHandler {
         else if (key == Functions.TRIGGER_SILENT_ITEM_OUT.getKeybind()) {
             String itemID = Functions.SILENT_ITEM_OUT_ITEM_ID.getStringValue();
             Item item = MCUtils.getItem(itemID);
-            if (item != Items.AIR) SilentItemHelper.trigger(item, false);
+            if (item != Items.AIR)
+                SilentItemHelper.trigger(item, false);
             return true;
         }
         return false;
