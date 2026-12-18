@@ -5,7 +5,7 @@
   "mixins": [
     "event.packetEvent.ClientPacketListener_Mixin",
     "event.packetEvent.Connection_Mixin",
-    "feature.disables.disableClientLightUpdate.ClientLevel_Mixin",
+    "feature.disables.disableClientLightUpdate.LevelChunk_Mixin",
     "feature.disables.disableConnectionTimedOut.Connection_Mixin",
     "feature.disables.disablePacketKick.IdDispatchCodec_Mixin",
     "feature.disables.disablePacketKick.PacketDecoder_Mixin",
@@ -40,6 +40,7 @@
   "client": [
     "event.screenEvents.Gui_Mixin",
     "event.screenEvents.Minecraft_Mixin",
+    "feature.disables.disableClientLightUpdate.ClientPacketListener_Mixin",
     "feature.disables.disableContainerBackGround.AbstractContainerScreen_Mixin",
     "feature.disables.disableContainerBackGround.Screen_Mixin",
     "feature.disables.disableItemEntityMulPose.ItemEntityRenderer_Mixin",
