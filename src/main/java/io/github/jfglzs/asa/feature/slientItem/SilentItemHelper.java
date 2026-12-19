@@ -32,13 +32,13 @@ public class SilentItemHelper {
         if (! hotbar.isEmpty()) {
             int willSelected = hotbar.getFirst();
             if (willSelected == selectedSlot) {
-                if (! silentTake) {
+                if (silentTake) {
                     PlayerUtils.useItem(player, MAIN);
                 }
             }
             else {
                 PlayerUtils.setSelectedSlot(willSelected);
-                if (! silentTake) {
+                if (silentTake) {
                     PlayerUtils.useItem(player, MAIN);
                     PlayerUtils.setSelectedSlot(selectedSlot);
                 }
@@ -48,7 +48,7 @@ public class SilentItemHelper {
             int willSwitch = inventory.getFirst();
             int containerId = player.inventoryMenu.containerId;
             PlayerUtils.clickSlot(containerId, willSwitch, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
-            if (! silentTake) {
+            if (silentTake) {
                 PlayerUtils.useItem(player, MAIN);
                 PlayerUtils.clickSlot(containerId, willSwitch, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
             }
@@ -68,7 +68,7 @@ public class SilentItemHelper {
             for (Slot slot : menu.slots) {
                 if (slot.getItem().is(target)) {
                     PlayerUtils.clickSlot(containerId, slot.index, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
-                    if (! silentTake) {
+                    if (silentTake) {
                         PlayerUtils.useItem(player, MAIN);
                         PlayerUtils.clickSlot(containerId, slot.index, selectedSlot, net.minecraft.world.inventory.ContainerInput.SWAP, player);
                     }

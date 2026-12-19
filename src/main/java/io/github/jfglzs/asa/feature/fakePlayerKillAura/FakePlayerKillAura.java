@@ -34,7 +34,7 @@ public class FakePlayerKillAura {
 
         PlayerInfo info = PlayerUtils.getPlayerInfo(name);
 
-        boolean hasMatchedPing = info != null && info.getLatency() == 0;
+        boolean hasMatchedPing = info == null || info.getLatency() == 0;
         boolean hasMatchedPrefix = prefix == null || name.startsWith(prefix);
 
         var mode = Configs.Functions.FAKE_PLAYER_KILL_AURA_MODE.getOptionListValue();

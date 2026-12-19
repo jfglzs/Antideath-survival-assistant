@@ -113,17 +113,24 @@ public class AutoWasteCleanProcessor {
             }
         }
 
-        List<String> strings = items.stream().toList();
 
-        if (Configs.Functions.ENABLE_AUTO_WASTE_CLEAN_BLACKLIST.getBooleanValue()) {
-            Configs.Lists.AUTO_WASTE_CLEAN_BLACKLIST.setStrings(strings);
-            ChatHelper.actionBar(ChatHelper.c("r 成功将玩家物品栏保存至黑名单"));
-        }
-        else if (Configs.Functions.ENABLE_AUTO_WASTE_CLEAN_WHITELIST.getBooleanValue()) {
-            Configs.Lists.AUTO_WASTE_CLEAN_WHITELIST.setStrings(strings);
-            ChatHelper.actionBar(ChatHelper.c("r 成功将玩家物品栏保存至白名单"));
-        }
 
-        AsaMod.debugMessage(() -> "Saved Items to List \n " + strings);
+        boolean bl1 = Configs.Functions.ENABLE_AUTO_WASTE_CLEAN_BLACKLIST.getBooleanValue();
+        boolean bl2 = Configs.Functions.ENABLE_AUTO_WASTE_CLEAN_WHITELIST.getBooleanValue();
+
+        if (bl1 || bl2) {
+            items.addAll(bl1 ? Configs.Lists.AUTO_WASTE_CLEAN_BLACKLIST.getStrings() : Configs.Lists.AUTO_WASTE_CLEAN_WHITELIST.getStrings());
+            List<String> strings = items.stream().toList();
+            if (bl1) {
+                Configs.Lists.AUTO_WASTE_CLEAN_BLACKLIST.setStrings(strings);
+                ChatHelper.actionBar(ChatHelper.c("l 成功将玩家物品栏保存至黑名单"));
+            }
+            else {
+                Configs.Lists.AUTO_WASTE_CLEAN_WHITELIST.setStrings(strings);
+                ChatHelper.actionBar(ChatHelper.c("l 成功将玩家物品栏保存至白名单"));
+            }
+
+            AsaMod.debugMessage(() -> "Saved Items to List \n " + strings);
+        }
     }
 }

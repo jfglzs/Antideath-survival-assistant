@@ -1,6 +1,5 @@
 package io.github.jfglzs.asa.mixin.event.screenEvents;
 
-import io.github.jfglzs.asa.events.OpenScreenEvent;
 import io.github.jfglzs.asa.feature.boxRestock.BoxRestockMannager;
 import io.github.jfglzs.asa.feature.slientItem.SilentItemHelper;
 import net.minecraft.client.Minecraft;
@@ -21,6 +20,8 @@ public class Minecraft_Mixin {
     private void setScreen(Screen screen, CallbackInfo ci) {
         if (screen instanceof AbstractContainerScreen && (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox))
             ci.cancel();
-        OpenScreenEvent.INSTANCE.update(screen);
+        //? if < 26.2 {
+        //io.github.jfglzs.asa.events.OpenScreenEvent.INSTANCE.update(screen);
+        //?}
     }
 }

@@ -66,11 +66,14 @@ public class PlayerManipulateCommand {
                                                                        SuggestionsBuilder c) {
         c.suggest("spawn");
         c.suggest("kill");
+        c.suggest("rejoin");
         c.suggest("use");
         c.suggest("dropStack all");
         c.suggest("attack interval 10");
-        c.suggest("use perTick 64");
         c.suggest("attack");
+        c.suggest("look");
+        c.suggest("use perTick 64");
+        c.suggest("use continuous");
         c.suggest("move forward");
         return c.buildFuture();
     }
