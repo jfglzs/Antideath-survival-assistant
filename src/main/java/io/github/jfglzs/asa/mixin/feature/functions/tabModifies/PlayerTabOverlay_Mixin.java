@@ -28,8 +28,7 @@ public abstract class PlayerTabOverlay_Mixin {
             at = @At(
                     value = "STORE",
                     ordinal = 0
-            ),
-            name = "playerInfos"
+            )
     )
     private List<PlayerInfo> extractRenderState(List<PlayerInfo> original) {
         if (! (Configs.Functions.TAP_FILTER.getBooleanValue() || Configs.Functions.TAP_HIDE_FAKE.getBooleanValue()))

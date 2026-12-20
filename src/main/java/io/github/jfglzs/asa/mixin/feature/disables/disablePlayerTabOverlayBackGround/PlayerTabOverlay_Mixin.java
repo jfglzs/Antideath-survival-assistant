@@ -7,8 +7,6 @@ import net.minecraft.client.gui.components.PlayerTabOverlay;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-;
-
 @Mixin(PlayerTabOverlay.class)
 public class PlayerTabOverlay_Mixin {
     @WrapOperation(
@@ -19,15 +17,16 @@ public class PlayerTabOverlay_Mixin {
             //?} else {
             //method = "render",
             //?}
+            //~ if >=26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"
             )
     )
-            //~ if >=26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
+
     private void fill(net.minecraft.client.gui.GuiGraphicsExtractor instance, int x1, int y1, int x2, int y2, int color,
                       Operation<Void> original) {
-        //~}
+            //~}
         if (! Configs.Disables.DISABLE_PLAYER_LIST_HUD_BACKGROUND.getBooleanValue())
             original.call(instance, x1, y1, x2, y2, color);
     }
