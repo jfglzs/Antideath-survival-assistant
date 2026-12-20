@@ -21,7 +21,7 @@ public class Minecraft_Mixin {
         if (screen instanceof AbstractContainerScreen && (BoxRestockMannager.context != null || SilentItemHelper.isOpeningBox))
             ci.cancel();
         //? if < 26.2 {
-        //io.github.jfglzs.asa.events.OpenScreenEvent.INSTANCE.update(screen);
-        //?}
+        /*io.github.jfglzs.asa.events.OpenScreenEvent.INSTANCE.update(screen);
+        *///?}
     }
 }

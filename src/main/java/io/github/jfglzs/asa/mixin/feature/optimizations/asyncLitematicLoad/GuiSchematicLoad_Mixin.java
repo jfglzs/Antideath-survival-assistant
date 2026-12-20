@@ -1,6 +1,6 @@
 package io.github.jfglzs.asa.mixin.feature.optimizations.asyncLitematicLoad;
 
-//? if >1.21.1 {
+//? if > 1.21.4 {
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -21,7 +21,6 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 
-import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
@@ -58,7 +57,9 @@ public abstract class GuiSchematicLoad_Mixin {
         if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || button == null)
             return;
 
+        //~ if > 1.21.11 '.getName()' -> '.name()' {
         this.runTask(() -> LitematicaSchematic.createFromFile(entry.getDirectory(), entry.name()));
+        //~}
         ci.cancel();
     }
 
@@ -69,7 +70,7 @@ public abstract class GuiSchematicLoad_Mixin {
                     target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;createFromFile(Ljava/nio/file/Path;Ljava/lang/String;)Lfi/dy/masa/litematica/schematic/LitematicaSchematic;"
             )
     )
-    private static LitematicaSchematic createFromFile(Path dir, String fileName,
+    private static LitematicaSchematic createFromFile(java.nio.file.Path dir, String fileName,
                                                       Operation<LitematicaSchematic> original) {
         if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue())
             return original.call(dir, fileName);

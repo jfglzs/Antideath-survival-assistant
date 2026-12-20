@@ -15,8 +15,8 @@ public class PlayerTabOverlay_Mixin {
             *///?} elif >= 26.1 {
             method = "extractRenderState",
             //?} else {
-            //method = "render",
-            //?}
+            /*method = "render",
+            *///?}
             //~ if >=26.1 'GuiGraphics' -> 'GuiGraphicsExtractor' {
             at = @At(
                     value = "INVOKE",

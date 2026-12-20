@@ -61,8 +61,8 @@ public class UpdateChecker {
                     //? if >=1.21.5 {
                     style = style.withClickEvent(new ClickEvent.OpenUrl(DOWNLOAD_URL))
                     //?} else {
-                    //style = style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DOWNLOAD_URL.toString()))
-                    //?}
+                    /*style = style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DOWNLOAD_URL.toString()))
+                    *///?}
                                  .applyFormat(ChatFormatting.GOLD).applyFormat(ChatFormatting.UNDERLINE).applyFormat(ChatFormatting.BOLD);
                     component.setStyle(style);
                     ChatHelper.clientChat(component);

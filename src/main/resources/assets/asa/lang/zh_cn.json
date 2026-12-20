@@ -219,7 +219,7 @@
   "asa.config.all.comment.optScoreBoard": "通过降低计分板的更新频率来优化计分板的渲染性能",
   "asa.config.all.name.optEntityLight": "实体光照优化",
   "asa.config.all.comment.optEntityLight": "需要开启tweakroo的伽马覆写",
-  "asa.config.all.name.asyncLitematicaLoad": "多线程投影加载",
+  "asa.config.all.name.asyncLitematicaLoad": "多线程投影加载(1.21.5+)",
   "asa.config.all.comment.asyncLitematicaLoad": "使用多线程来加载投影",
   "asa.config.all.name.asyncLitematicaLoadThreadAmount": "多线程投影加载线程数",
   "asa.config.all.comment.asyncLitematicaLoadThreadAmount": "最小值为1 最大值为电脑的逻辑处理器数量",

@@ -23,8 +23,8 @@ public abstract class PlayerTabOverlay_Mixin {
             *///?} elif >= 26.1 {
             method = "extractRenderState",
             //?} else {
-            //method = "render",
-            //?}
+            /*method = "render",
+            *///?}
             at = @At(
                     value = "STORE",
                     ordinal = 0
