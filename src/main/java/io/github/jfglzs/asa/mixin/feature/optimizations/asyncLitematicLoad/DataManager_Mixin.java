@@ -13,7 +13,9 @@ public class DataManager_Mixin {
     @WrapMethod(
             method = "load"
     )
+    //~ if >= 26.4 'static void' -> 'void' {
     private static void load(Operation<Void> original) {
+    //~}
         if (Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue()) {
             ThreadUtils.runAsync(original::call);
         }

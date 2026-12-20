@@ -1,6 +1,8 @@
 package io.github.jfglzs.asa.utils;
 
+//~ if >=26.4 'oshi.ffm.SystemInfo' -> 'oshi.SystemInfo' {
 import oshi.SystemInfo;
+//~}
 import oshi.hardware.CentralProcessor;
 import oshi.hardware.HardwareAbstractionLayer;
 

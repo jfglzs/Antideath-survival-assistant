@@ -18,13 +18,18 @@ import java.util.stream.Stream;
 @Mixin(PlayerTabOverlay.class)
 public abstract class PlayerTabOverlay_Mixin {
     @ModifyVariable(
-            //~ if >= 26.1 'render' -> 'extractRenderState' {
+            //? if >= 26.4 {
+            /*method = "extractContents",
+            *///?} elif >= 26.1 {
             method = "extractRenderState",
-            //~}
+            //?} else {
+            //method = "render",
+            //?}
             at = @At(
                     value = "STORE",
                     ordinal = 0
-            )
+            ),
+            name = "playerInfos"
     )
     private List<PlayerInfo> extractRenderState(List<PlayerInfo> original) {
         if (! (Configs.Functions.TAP_FILTER.getBooleanValue() || Configs.Functions.TAP_HIDE_FAKE.getBooleanValue()))

@@ -13,8 +13,18 @@ public class CommandUtils {
         if (handler == null)
             return false;
 
-        var dispatcher = handler.getCommands();
-        return dispatcher.getRoot().getChild(command) != null;
+        //? if >=26.4 {
+        /*var root = handler.commandSuggestions()
+                          .parse("", handler.getSuggestionsProvider())
+                          .parseResults()
+                          .getContext()
+                          .getRootNode();
+        *///?} else {
+        var root = handler.getCommands();
+        //?}
+        //~ if >=26.4 '.getRoot().getChild(' -> '.getChild(' {
+        return root.getRoot().getChild(command) != null;
+        //~}
     }
 
     //~ if >= 26.1 'ClientCommandManager' -> 'ClientCommands' {
