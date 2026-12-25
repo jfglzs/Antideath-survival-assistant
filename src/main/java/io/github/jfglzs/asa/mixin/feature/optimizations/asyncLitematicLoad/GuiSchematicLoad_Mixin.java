@@ -1,6 +1,6 @@
 package io.github.jfglzs.asa.mixin.feature.optimizations.asyncLitematicLoad;
 
-//? if > 1.21.4 {
+//? if >1.21.4 {
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -20,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
@@ -35,34 +36,13 @@ public abstract class GuiSchematicLoad_Mixin {
     private GuiSchematicLoad gui;
 
     @Shadow
-    //? if < 26.4 {
+    //? if <26.4 {
     public abstract void actionPerformedWithButton(ButtonBase button, int mouseButton);
     //?} else {
     /*public abstract boolean handleAction(ButtonBase button, int mouseButton);
-    *///?}
+     *///?}
 
-    //~ if >= 26.4 'actionPerformedWithButton' -> 'handleAction' {
-    @Inject(
-            method = "actionPerformedWithButton",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;createFromFile(Ljava/nio/file/Path;Ljava/lang/String;)Lfi/dy/masa/litematica/schematic/LitematicaSchematic;"
-            ),
-            cancellable = true
-    )
-    //~ if >= 26.4 'CallbackInfo' -> 'CallbackInfoReturnable<?>' {
-    private void actionPerformedWithButton(ButtonBase button, int mouseButton, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci,
-                                           @Local WidgetFileBrowserBase.DirectoryEntry entry) {
-    //~}
-        if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || button == null)
-            return;
-
-        //~ if > 1.21.11 '.getName()' -> '.name()' {
-        this.runTask(() -> LitematicaSchematic.createFromFile(entry.getDirectory(), entry.name()));
-        //~}
-        ci.cancel();
-    }
-
+    //~ if >=26.4 'actionPerformedWithButton' -> 'handleAction' {
     @WrapOperation(
             method = "actionPerformedWithButton",
             at = @At(
@@ -77,22 +57,42 @@ public abstract class GuiSchematicLoad_Mixin {
         return cachedSchematic;
     }
 
-    @WrapOperation(
+    @Inject(
             method = "actionPerformedWithButton",
             at = @At(
                     value = "INVOKE",
-                    target = "Lfi/dy/masa/litematica/gui/widgets/WidgetSchematicBrowser;getLastSelectedEntry()Ljava/lang/Object;"
-            )
+                    target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;createFromFile(Ljava/nio/file/Path;Ljava/lang/String;)Lfi/dy/masa/litematica/schematic/LitematicaSchematic;"
+            ),
+            cancellable = true
     )
-    public Object getLastSelectedEntry(WidgetSchematicBrowser instance, Operation<Object> original) {
-        if (isLoading) {
-            return cachedEntry;
+            //~ if >=26.4 'CallbackInfo' -> 'CallbackInfoReturnable<?>' {
+    private void actionPerformedWithButton(ButtonBase button, int mouseButton,
+                                           org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci,
+                                           @Local WidgetFileBrowserBase.DirectoryEntry entry) {
+        //~}
+        if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || button == null)
+            return;
+
+        //~ if >1.21.11 '.getName()' -> '.name()' {
+        this.runTask(() -> LitematicaSchematic.createFromFile(entry.getDirectory(), entry.name()));
+        //~}
+        ci.cancel();
+    }
+
+    @ModifyVariable(
+            method = "actionPerformedWithButton",
+            at = @At(
+                    value = "STORE",
+                    ordinal = 0
+            ),
+            name = "entry"
+    )
+    public WidgetFileBrowserBase.DirectoryEntry actionPerformedWithButton(WidgetFileBrowserBase.DirectoryEntry entry) {
+        if (! isLoading) {
+            cachedEntry = entry;
         }
-        else {
-            var call = original.call(instance);
-            cachedEntry = (WidgetFileBrowserBase.DirectoryEntry) call;
-            return call;
-        }
+        
+        return cachedEntry;
     }
 
     @Unique
