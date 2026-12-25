@@ -27,7 +27,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @Mixin(LitematicaSchematic.class)
 public abstract class LitematicaSchematic_Mixin {
-    @Unique private RegionInfo asa$curRegion = null;
+    @Unique private volatile RegionInfo asa$curRegion = null;
 
     @WrapMethod(
             method = "convertTileEntities_to_1_20_5"
@@ -80,9 +80,8 @@ public abstract class LitematicaSchematic_Mixin {
             require = 1
     )
     private Map<?, ?> modifyTiles(Map<?, ?> tiles, @Local(name = "regionName") String regionName) {
-        if (tiles != null) {
-            asa$curRegion = new RegionInfo(regionName, new AtomicInteger(tiles.size()), new AtomicInteger(0));
-        }
+        if (tiles != null)
+            asa$curRegion = new RegionInfo(regionName, tiles.size(), 0);
 
         return tiles;
     }
@@ -94,16 +93,25 @@ public abstract class LitematicaSchematic_Mixin {
 
         RegionInfo region = asa$curRegion;
 
-        if (region == null || region.total().get() <= 0)
+        if (region == null || region.total <= 0)
             return;
 
-        double progressValue = (double) region.cur().incrementAndGet() / region.total().get();
-        String progressText = region.regionName() + "[" + name + "]";
+        double progressValue = (double) region.cur / region.total;
+        String progressText = region.regionName + "[" + name + "]";
         Component progress = ProgressBar.getProgress(progressValue, progressText);
         MCUtils.executeTask(() -> ChatHelper.actionBar(progress));
     }
 
-    record RegionInfo(String regionName, AtomicInteger total, AtomicInteger cur) {
+    static class RegionInfo {
+        public String regionName;
+        public volatile int cur;
+        public volatile int total;
+
+        public RegionInfo(String regionName, int cur, int total) {
+            this.regionName = regionName;
+            this.cur = cur;
+            this.total = total;
+        }
     }
 }
 //?} else {

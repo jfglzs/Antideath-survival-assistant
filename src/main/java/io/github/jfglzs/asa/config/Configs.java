@@ -130,6 +130,7 @@ public class Configs implements IConfigHandler {
 
     public static class Functions {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey ASA = new ConfigHotkey("openGui", "Z,K", "Open Gui Key").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed UPDATE_CHECKER = new ConfigBooleanHotkeyed("checkUpdates", true, "Open Gui Key").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed CREEPER_WARN = new ConfigBooleanHotkeyed("creeperWarner", true, "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigDouble CREEPER_WARN_RANGE = new ConfigDouble("creeperWarner-Range", 8, 0, 64, "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed DISPLAY_REMAIN_ITEM = new ConfigBooleanHotkeyed("remainItemOverlay", false, "", "").apply(ALL);

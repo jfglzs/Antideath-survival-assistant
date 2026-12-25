@@ -3,6 +3,7 @@ package io.github.jfglzs.asa.utils;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.jfglzs.asa.AsaMod;
+import io.github.jfglzs.asa.config.Configs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -22,8 +23,12 @@ public class UpdateChecker {
     private static boolean firstCheck = true;
     public static boolean hasUpdate;
     public static String versionLastest;
+    public static String updateInfo;
 
     public static void checkForUpdates() {
+        if (! Configs.Functions.UPDATE_CHECKER.getBooleanValue())
+            return;
+
         try {
             HttpRequest request = HttpRequest.newBuilder(VERSIONS_URL).GET().build();
             HttpResponse<String> response = CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
@@ -34,6 +39,7 @@ public class UpdateChecker {
             JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
 
             String latestVersion = json.get("tag_name").getAsString();
+            updateInfo = json.get("body").getAsString();
             String currentVersion = AsaMod.version;
 
             int lv = toInt(latestVersion);
@@ -56,7 +62,7 @@ public class UpdateChecker {
         if (! firstCheck) {
             if (hasUpdate) {
                 MCUtils.executeTask(() -> {
-                    MutableComponent component = ChatHelper.c(Component.translatable("asa.checkupdate.available", versionLastest, AsaMod.version)).copy();
+                    MutableComponent component = ChatHelper.c(Component.translatable("asa.checkupdate.available", versionLastest, AsaMod.version, updateInfo)).copy();
                     Style style = component.getStyle();
                     //? if >=1.21.5 {
                     style = style.withClickEvent(new ClickEvent.OpenUrl(DOWNLOAD_URL))
