@@ -163,10 +163,7 @@ dependencies {
     autoImplementation("com.terraformersmc:modmenu:${property("modmenu_version")}")
     autoImplementation("net.fabricmc.fabric-api:fabric-api:${getProperty("fabric_api_version")}")
 
-    if (minecraftVersion == "26.4")
-        autoImplementation(files(rootProject.file("lib/quickshulker-4.0.1+26.4.jar")))
-    else
-        autoImplementation("com.github.MoRanpcy:quickshulker:${getProperty("quick_shulker_version")}")
+    autoImplementation("com.github.MoRanpcy:quickshulker:${getProperty("quick_shulker_version")}")
 
     autoImplementation(masaDependency("malilib"))
     autoImplementation(masaDependency("tweakeroo"))

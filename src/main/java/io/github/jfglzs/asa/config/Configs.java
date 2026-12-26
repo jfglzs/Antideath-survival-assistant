@@ -123,6 +123,7 @@ public class Configs implements IConfigHandler {
 
     public static class Commands {
         @Config(tab = Tab.COMMAND) public static final ConfigBooleanHotkeyed PLAYER_MANIPULATE_COMMAND = new ConfigBooleanHotkeyed("commandPm", false, "", "").apply(ALL);
+        @Config(tab = Tab.COMMAND) public static final ConfigDouble PLAYER_MANIPULATE_BY_RANGE = new ConfigDouble("commandPmByRange", 4, 1, 64, "").apply(ALL);
         @Config(tab = Tab.COMMAND) public static final ConfigInteger PLAYER_MANIPULATE_COMMAND_WAIT_TIME = new ConfigInteger("commandPmExecutionCooldown", 10, 1, 1000, "").apply(ALL);
         @Config(tab = Tab.COMMAND) public static final ConfigString PLAYER_MANIPULATE_COMMAND_DEFAULT_PREFIX = new ConfigString("commandPmPrefix", "bot_").apply(ALL);
         @Config(tab = Tab.COMMAND) public static final ConfigBooleanHotkeyed AUTO_VAULT_COMMAND = new ConfigBooleanHotkeyed("commandAutoVault", false, "", "").apply(ALL);

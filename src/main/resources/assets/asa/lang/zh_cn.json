@@ -243,6 +243,8 @@
   "asa.config.all.comment.fakeKillAuraPrefix": "假人杀戮光环前缀 default: bot_",
   "asa.config.all.name.checkUpdates": "检查更新",
   "asa.config.all.comment.checkUpdates": "检查更新",
+  "asa.config.all.name.commandPmByRange": "/pm 指令批量操作范围",
+  "asa.config.all.comment.commandPmByRange": "最大可批量操作假人的范围",
   "asa.config.all.name.fakeKillAuraMode": "假人杀戮光环模式",
   "asa.config.all.comment.fakeKillAuraMode": "混合模式: 延迟或前缀任意满足即杀死假人 延迟模式: 延迟满足杀死假人 前缀模式: 同理",
   "asa.opts.fpka.mix": "混合模式",

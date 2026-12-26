@@ -245,6 +245,8 @@
   "asa.config.all.comment.fakeKillAuraMode": "fakeKillAuraMode",
   "asa.config.all.name.checkUpdates": "checkUpdates",
   "asa.config.all.comment.checkUpdates": "checkUpdates",
+  "asa.config.all.name.commandPmByRange": "/pm commandPmByRange",
+  "asa.config.all.comment.commandPmByRange": "commandPmByRange",
   "asa.checkupdate.available": "Ciallo～(∠・ω< )⌒★ Update available new version: %s current version: %s update logs: %s",
   "asa.opts.ifv.low": "Always Visible (Low Performance)",
   "asa.opts.ifv.mid": "Visible When Empty (Balanced)",
