@@ -1,4 +1,4 @@
-package io.github.jfglzs.asa.mixin.feature.optimizations.asyncLitematicLoad;
+package io.github.jfglzs.asa.mixin.feature.optimizations.multiThreadedLitematicLoad;
 
 //? if >1.21.4 {
 

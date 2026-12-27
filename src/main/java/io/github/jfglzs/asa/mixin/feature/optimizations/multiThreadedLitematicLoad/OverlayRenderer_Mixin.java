@@ -1,4 +1,4 @@
-package io.github.jfglzs.asa.mixin.feature.optimizations.asyncLitematicLoad;
+package io.github.jfglzs.asa.mixin.feature.optimizations.multiThreadedLitematicLoad;
 
 import com.google.common.collect.ImmutableMap;
 import fi.dy.masa.litematica.render.OverlayRenderer;

@@ -1,4 +1,4 @@
-package io.github.jfglzs.asa.mixin.feature.optimizations.asyncLitematicLoad;
+package io.github.jfglzs.asa.mixin.feature.optimizations.multiThreadedLitematicLoad;
 
 import com.google.gson.JsonObject;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;

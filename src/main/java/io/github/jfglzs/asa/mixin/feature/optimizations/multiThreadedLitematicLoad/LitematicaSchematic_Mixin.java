@@ -1,4 +1,4 @@
-package io.github.jfglzs.asa.mixin.feature.optimizations.asyncLitematicLoad;
+package io.github.jfglzs.asa.mixin.feature.optimizations.multiThreadedLitematicLoad;
 
 //? if > 1.21.1 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -37,7 +37,7 @@ public abstract class LitematicaSchematic_Mixin {
             return original.call(oldTE, minecraftDataVersion);
 
         var list = new ArrayList<>(oldTE.entrySet());
-        var results = new ConcurrentHashMap<>();
+        var results = new ConcurrentHashMap<>(oldTE.size());
         int threads = Configs.Optimizations.ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT.getIntegerValue();
 
         ThreadUtils.parallel(list, threads, Math.max(1, list.size() / threads), entries -> {
@@ -69,7 +69,7 @@ public abstract class LitematicaSchematic_Mixin {
             )
     )
     private void convertTileEntities_to_1_20_5(CallbackInfoReturnable<?> cir) {
-        asa$updateProgress("ConvertTileEntities");
+        asa$updateProgress();
     }
 
     @SuppressWarnings("all")
@@ -81,13 +81,13 @@ public abstract class LitematicaSchematic_Mixin {
     )
     private Map<?, ?> modifyTiles(Map<?, ?> tiles, @Local(name = "regionName") String regionName) {
         if (tiles != null)
-            asa$curRegion = new RegionInfo(regionName, 0, tiles.size());
+            asa$curRegion = new RegionInfo(regionName, tiles.size(), new AtomicInteger(0));
 
         return tiles;
     }
 
     @Unique
-    private void asa$updateProgress(String name) {
+    private void asa$updateProgress() {
         if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || ! AsyncLoadContext.isActive())
             return;
 
@@ -96,22 +96,13 @@ public abstract class LitematicaSchematic_Mixin {
         if (region == null || region.total <= 0)
             return;
 
-        double progressValue = (double) region.cur++ / region.total;
-        String progressText = region.regionName + "[" + name + "]";
+        double progressValue = (double) region.cur.incrementAndGet() / region.total;
+        String progressText = "[ASA] FixingRegion -> [%s]".formatted(region.regionName);
         Component progress = ProgressBar.getProgress(progressValue, progressText);
         MCUtils.executeTask(() -> ChatHelper.actionBar(progress));
     }
 
-    static class RegionInfo {
-        public String regionName;
-        public volatile int cur;
-        public volatile int total;
-
-        public RegionInfo(String regionName, int cur, int total) {
-            this.regionName = regionName;
-            this.cur = cur;
-            this.total = total;
-        }
+    static record RegionInfo(String regionName, int total, AtomicInteger cur) {
     }
 }
 //?} else {

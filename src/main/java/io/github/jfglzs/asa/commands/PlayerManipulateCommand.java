@@ -89,9 +89,11 @@ public class PlayerManipulateCommand {
         for (String playerName : playerNames) {
             try {
                 Thread.sleep(Configs.Commands.PLAYER_MANIPULATE_COMMAND_WAIT_TIME.getIntegerValue());
-                double progress = (double) (size - cur++) / size;
-                ChatHelper.actionBar(ProgressBar.getProgress(progress));
-                MCUtils.executeTask(() -> MCUtils.executeCommand("player %s %s".formatted(playerName, action)));
+                float progress = (float) cur++ / size;
+                MCUtils.executeTask(() -> {
+                    ChatHelper.actionBar(ProgressBar.getProgress(progress, "[PM] %s -> %s".formatted(playerName, action)));
+                    MCUtils.executeCommand("player %s %s".formatted(playerName, action));
+                });
             }
             catch (Exception e) {
                 AsaMod.LOGGER.error("cant execute player action: {}", action, e);
