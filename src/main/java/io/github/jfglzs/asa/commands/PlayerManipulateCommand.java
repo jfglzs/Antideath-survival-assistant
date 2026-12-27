@@ -54,10 +54,8 @@ public class PlayerManipulateCommand {
         level.players().stream().filter(p -> p.distanceTo(player) <= dh && p != player)
              .forEach(p1 -> {
                  String name = PlayerUtils.getName(p1);
-                 if (mode.equals("byRange_Ping")) {
-                     PlayerInfo info = PlayerUtils.getPlayerInfo(name);
-                     if (info == null || info.getLatency() == 0)
-                               set.add(name);
+                 if (mode.equals("byRange_Ping") && PlayerUtils.isFakePlayer(name)) {
+                     set.add(name);
                  }
                  else if (mode.equals("byRange_Prefix") && name.startsWith(prefix))
                     set.add(name);

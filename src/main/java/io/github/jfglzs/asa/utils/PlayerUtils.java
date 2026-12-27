@@ -90,11 +90,6 @@ public class PlayerUtils {
         return InventoryUtils.getStoredItems(box, 27);
     }
 
-    public static boolean isBoxFull(ItemStack box) {
-        List<ItemStack> items = getBoxItemStacks(box);
-        return items.stream().filter(stack -> stack.getMaxStackSize() - stack.getCount() != 0).toList().isEmpty();
-    }
-
     public static boolean isBoxEmpty(ItemStack box) {
         return getBoxItemStacks(box).isEmpty();
     }
@@ -182,7 +177,7 @@ public class PlayerUtils {
     }
 
     public static boolean isFakePlayer(PlayerInfo info) {
-        return info != null && info.getLatency() == 0;
+        return info == null || info.getLatency() == 0;
     }
 
     public static PlayerInfo getPlayerInfo(String playerName) {

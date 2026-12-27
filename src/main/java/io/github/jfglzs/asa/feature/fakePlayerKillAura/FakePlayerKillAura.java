@@ -32,9 +32,7 @@ public class FakePlayerKillAura {
         String name = PlayerUtils.getName(player);
         String prefix = Configs.Functions.FAKE_PLAYER_KILL_AURA_PREFIX.getStringValue();
 
-        PlayerInfo info = PlayerUtils.getPlayerInfo(name);
-
-        boolean hasMatchedPing = info == null || info.getLatency() == 0;
+        boolean hasMatchedPing = PlayerUtils.isFakePlayer(name);
         boolean hasMatchedPrefix = prefix == null || name.startsWith(prefix);
 
         var mode = Configs.Functions.FAKE_PLAYER_KILL_AURA_MODE.getOptionListValue();

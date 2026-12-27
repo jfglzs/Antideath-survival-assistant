@@ -81,7 +81,7 @@ public abstract class LitematicaSchematic_Mixin {
     )
     private Map<?, ?> modifyTiles(Map<?, ?> tiles, @Local(name = "regionName") String regionName) {
         if (tiles != null)
-            asa$curRegion = new RegionInfo(regionName, tiles.size(), 0);
+            asa$curRegion = new RegionInfo(regionName, 0, tiles.size());
 
         return tiles;
     }
@@ -96,7 +96,7 @@ public abstract class LitematicaSchematic_Mixin {
         if (region == null || region.total <= 0)
             return;
 
-        double progressValue = (double) region.cur / region.total;
+        double progressValue = (double) region.cur++ / region.total;
         String progressText = region.regionName + "[" + name + "]";
         Component progress = ProgressBar.getProgress(progressValue, progressText);
         MCUtils.executeTask(() -> ChatHelper.actionBar(progress));

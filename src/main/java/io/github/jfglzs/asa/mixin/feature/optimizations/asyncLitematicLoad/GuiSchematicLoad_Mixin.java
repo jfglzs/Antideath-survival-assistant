@@ -6,7 +6,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import fi.dy.masa.litematica.gui.GuiSchematicLoad;
-import fi.dy.masa.litematica.gui.widgets.WidgetSchematicBrowser;
 import fi.dy.masa.litematica.schematic.LitematicaSchematic;
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
@@ -98,6 +97,7 @@ public abstract class GuiSchematicLoad_Mixin {
     @Unique
     private void runTask(Supplier<LitematicaSchematic> task) {
         if (asa$future == null || asa$future.isDone()) {
+            this.gui.addMessage(Message.MessageType.INFO, "asa.asyncLitematicaLoad.start", Configs.Optimizations.ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT.getIntegerValue());
             asa$future = CompletableFuture.supplyAsync(() -> {
                 AsyncLoadContext.begin();
                 try {
@@ -128,7 +128,7 @@ public abstract class GuiSchematicLoad_Mixin {
             });
         }
         else {
-            this.gui.addMessage(Message.MessageType.ERROR, "asa.asyncLitematicaLoad.working");
+            this.gui.addMessage(Message.MessageType.WARNING, "asa.asyncLitematicaLoad.working");
         }
     }
     //~}

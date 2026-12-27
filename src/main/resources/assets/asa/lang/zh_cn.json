@@ -98,7 +98,7 @@
   "asa.config.all.name.disableContainerBackGround": "禁用容器背景渲染",
   "asa.config.all.comment.disableContainerBackGround": "禁用容器背景渲染",
   "asa.config.all.name.commandPm": "/pm命令",
-  "asa.config.all.comment.commandPm": "支持批量操作假人\n/pm <前缀> <开始值> <结束值> <Action>\n/pm <开始值> <结束值> <Action>",
+  "asa.config.all.comment.commandPm": "支持批量操作假人\n/pm <前缀> <开始值> <结束值> <Action>\n/pm <开始值> <结束值> <Action>\n /pm <模式> <操作> (范围操作假人)",
   "asa.config.all.name.commandPmExecutionCooldown": "/pm命令执行冷却",
   "asa.config.all.comment.commandPmExecutionCooldown": "每执行一个Action后的等待时间，单位：ms",
   "asa.config.all.name.commandPmPrefix": "/pm命令默认前缀",

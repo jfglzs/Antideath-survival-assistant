@@ -59,7 +59,6 @@
     "feature.functions.forceUseFireWork.Minecraft_Mixin",
     "feature.functions.mountLoggersOnMiniHud.ClientPacketListener_Accessor_Mixin",
     "feature.functions.tabModifies.PlayerTabOverlay_Mixin",
-    "feature.optimizations.asyncLitematicLoad.GuiBase_Mixin",
     "feature.optimizations.asyncLitematicLoad.GuiSchematicLoad_Mixin",
     "feature.optimizations.optEntityLight.EntityRenderer_Mixin",
     "feature.optimizations.optItemFrame.ClientLevel_Mixin",
