@@ -12,6 +12,10 @@ import io.github.jfglzs.asa.config.options.AutoCleanWasteMode;
 import io.github.jfglzs.asa.config.options.FakePlayerKillAuraMode;
 import io.github.jfglzs.asa.config.options.ItemFrameVisibility;
 import io.github.jfglzs.asa.config.options.LowHealthSendMode;
+import io.github.jfglzs.asa.config.options.ServuxConvertMode;
+//? if >=1.21.11 {
+import io.github.jfglzs.asa.feature.servuxCompat.ServuxProtocolCompat;
+//?}
 
 import java.io.File;
 import java.nio.file.Path;
@@ -186,6 +190,11 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey TRIGGER_SILENT_ITEM_OUT = new ConfigHotkey("triggerItemSilentTakeOut", "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigString SILENT_ITEM_OUT_ITEM_ID = new ConfigString("itemSilentTakeOutItem", "minecraft:air", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SILENT_ITEM_RESTROCK = new ConfigBooleanHotkeyed("silentItemBoxRestrock", false, "", "").apply(ALL);
+        //? if >=1.21.11 {
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigOptionList SERVUX_CONVERT_MODE = new ConfigOptionList("servuxConvertMode", ServuxConvertMode.AUTO).apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SERVUX_LITEMATICA_TASK_TO_CMD = new ConfigBooleanHotkeyed("servuxLitematicaTaskToCmd", true, "", "").apply(ALL);
+        @Config(tab = Tab.FUNCTIONS) public static final ConfigOptionList SERVUX_RECONNECT_LITEMATICA = new ConfigOptionList("servuxReconnectLitematica", ServuxProtocolCompat.RECONNECT_ACTION).apply(ALL);
+        //?}
 
     }
 }
