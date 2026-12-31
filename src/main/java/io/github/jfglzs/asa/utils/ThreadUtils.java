@@ -33,7 +33,13 @@ public class ThreadUtils {
     }
 
     public static <T> void parallel(List<T> list, int threads, int batchSize, Consumer<List<T>> processor) {
-        ExecutorService executor = Executors.newFixedThreadPool(threads);
+        ExecutorService executor = Executors.newFixedThreadPool(threads, r -> {
+            Thread t = new Thread(r, "ASA-PARALLEL");
+            t.setDaemon(true);
+            return t;
+        });
+        boolean interrupted = Thread.interrupted();
+        boolean failed = false;
 
         try {
             List<Future<?>> futures = new ArrayList<>();
@@ -46,14 +52,43 @@ public class ThreadUtils {
             }
 
             for (Future<?> future : futures) {
-                future.get();
+                while (true) {
+                    try {
+                        future.get();
+                        break;
+                    }
+                    catch (InterruptedException ignored) {
+                        // Litematica's daemon handler interrupts threads in WAITING state to wake them;
+                        // ignore external interrupts here and keep waiting for subtasks to finish.
+                        interrupted = true;
+                    }
+                    catch (ExecutionException e) {
+                        failed = true;
+                        for (Future<?> other : futures) {
+                            other.cancel(true);
+                        }
+                        Throwable cause = e.getCause();
+                        if (cause instanceof RuntimeException runtimeException) {
+                            throw runtimeException;
+                        }
+                        if (cause instanceof Error error) {
+                            throw error;
+                        }
+                        throw new RuntimeException(cause);
+                    }
+                }
             }
         }
-        catch (Exception e) {
-            throw new RuntimeException(e.getCause());
-        }
         finally {
-            executor.shutdown();
+            if (failed) {
+                executor.shutdownNow();
+            }
+            else {
+                executor.shutdown();
+            }
+            if (interrupted) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
