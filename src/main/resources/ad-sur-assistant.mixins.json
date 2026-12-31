@@ -1,5 +1,6 @@
 {
   "required": true,
+  "plugin": "io.github.jfglzs.asa.mixin.AsaMixinConfigPlugin",
   "package": "io.github.jfglzs.asa.mixin",
   "compatibilityLevel": "${compatibility_level}",
   "mixins": [
@@ -60,6 +61,7 @@
     "feature.functions.mountLoggersOnMiniHud.ClientPacketListener_Accessor_Mixin",
     "feature.functions.tabModifies.PlayerTabOverlay_Mixin",
     "feature.optimizations.multiThreadedLitematicLoad.GuiSchematicLoad_Mixin",
+    "feature.optimizations.multiThreadedLitematicLoad.GuiSchematicLoadAsync_Mixin",
     "feature.optimizations.optEntityLight.EntityRenderer_Mixin",
     "feature.optimizations.optItemFrame.ClientLevel_Mixin",
     "feature.optimizations.optItemFrame.ClientPacketListener_Mixin",

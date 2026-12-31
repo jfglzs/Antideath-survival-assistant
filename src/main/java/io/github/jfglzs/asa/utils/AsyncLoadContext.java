@@ -1,20 +1,28 @@
 package io.github.jfglzs.asa.utils;
 
 public final class AsyncLoadContext {
-    private static volatile boolean active = false;
+    private static final ThreadLocal<Integer> DEPTH = new ThreadLocal<>();
 
     private AsyncLoadContext() {
     }
 
     public static void begin() {
-        active = true;
+        Integer depth = DEPTH.get();
+        DEPTH.set(depth == null ? 1 : depth + 1);
     }
 
     public static void end() {
-        active = false;
+        Integer depth = DEPTH.get();
+        if (depth == null || depth <= 1) {
+            DEPTH.remove();
+        }
+        else {
+            DEPTH.set(depth - 1);
+        }
     }
 
     public static boolean isActive() {
-        return active;
+        Integer depth = DEPTH.get();
+        return depth != null && depth > 0;
     }
 }

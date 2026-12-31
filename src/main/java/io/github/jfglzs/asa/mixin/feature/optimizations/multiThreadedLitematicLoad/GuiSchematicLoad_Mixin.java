@@ -9,30 +9,40 @@ import fi.dy.masa.litematica.gui.GuiSchematicLoad;
 import fi.dy.masa.litematica.schematic.LitematicaSchematic;
 import fi.dy.masa.malilib.gui.Message;
 import fi.dy.masa.malilib.gui.button.ButtonBase;
-import fi.dy.masa.malilib.gui.widgets.WidgetFileBrowserBase;
+import fi.dy.masa.malilib.gui.widgets.WidgetFileBrowserBase.DirectoryEntry;
 import io.github.jfglzs.asa.AsaMod;
 import io.github.jfglzs.asa.config.Configs;
 import io.github.jfglzs.asa.utils.AsyncLoadContext;
 import io.github.jfglzs.asa.utils.ChatHelper;
 import io.github.jfglzs.asa.utils.MCUtils;
+import io.github.jfglzs.asa.utils.ThreadUtils;
 import net.minecraft.network.chat.Component;
-import org.spongepowered.asm.mixin.*;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Supplier;
+import java.util.concurrent.CompletionException;
 
 @Mixin(targets = "fi.dy.masa.litematica.gui.GuiSchematicLoad$ButtonListener")
 public abstract class GuiSchematicLoad_Mixin {
-    @Unique private static volatile CompletableFuture<LitematicaSchematic> asa$future;
-    @Unique private static boolean isLoading;
-    @Unique private static LitematicaSchematic cachedSchematic;
-    @Unique private static WidgetFileBrowserBase.DirectoryEntry cachedEntry;
-    @Final
     @Shadow
+    @Final
     private GuiSchematicLoad gui;
+
+    @Unique
+    private CompletableFuture<LitematicaSchematic> asa$future;
+    @Unique
+    private LitematicaSchematic asa$preloadedSchematic;
+    @Unique
+    private DirectoryEntry asa$preloadedEntry;
+    @Unique
+    private boolean asa$replaying;
 
     @Shadow
     //? if <26.4 {
@@ -49,11 +59,12 @@ public abstract class GuiSchematicLoad_Mixin {
                     target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;createFromFile(Ljava/nio/file/Path;Ljava/lang/String;)Lfi/dy/masa/litematica/schematic/LitematicaSchematic;"
             )
     )
-    private static LitematicaSchematic createFromFile(java.nio.file.Path dir, String fileName,
-                                                      Operation<LitematicaSchematic> original) {
-        if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue())
-            return original.call(dir, fileName);
-        return cachedSchematic;
+    private LitematicaSchematic createFromFile(Path dir, String fileName,
+                                               Operation<LitematicaSchematic> original) {
+        if (this.asa$replaying) {
+            return this.asa$preloadedSchematic;
+        }
+        return original.call(dir, fileName);
     }
 
     @Inject(
@@ -67,15 +78,14 @@ public abstract class GuiSchematicLoad_Mixin {
             //~ if >=26.4 'CallbackInfo' -> 'CallbackInfoReturnable<?>' {
     private void actionPerformedWithButton(ButtonBase button, int mouseButton,
                                            org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci,
-                                           @Local WidgetFileBrowserBase.DirectoryEntry entry) {
+                                           @Local DirectoryEntry entry) {
         //~}
-        if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || button == null)
+        if (!Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || this.asa$replaying) {
             return;
+        }
 
-        //~ if >1.21.11 '.getName()' -> '.name()' {
-        this.runTask(() -> LitematicaSchematic.createFromFile(entry.getDirectory(), entry.name()));
-        //~}
         ci.cancel();
+        this.runTask(entry, button, mouseButton);
     }
 
     @ModifyVariable(
@@ -83,49 +93,50 @@ public abstract class GuiSchematicLoad_Mixin {
             at = @At(
                     value = "STORE",
                     ordinal = 0
-            ),
-            name = "entry"
+            )
     )
-    public WidgetFileBrowserBase.DirectoryEntry actionPerformedWithButton(WidgetFileBrowserBase.DirectoryEntry entry) {
-        if (! isLoading) {
-            cachedEntry = entry;
-        }
-        
-        return cachedEntry;
+    public DirectoryEntry actionPerformedWithButton(DirectoryEntry entry) {
+        return this.asa$replaying ? this.asa$preloadedEntry : entry;
     }
 
     @Unique
-    private void runTask(Supplier<LitematicaSchematic> task) {
-        if (asa$future == null || asa$future.isDone()) {
+    private void runTask(DirectoryEntry entry, ButtonBase button, int mouseButton) {
+        if (this.asa$future == null || this.asa$future.isDone()) {
             this.gui.addMessage(Message.MessageType.INFO, "asa.asyncLitematicaLoad.start", Configs.Optimizations.ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT.getIntegerValue());
-            asa$future = CompletableFuture.supplyAsync(() -> {
+            this.asa$future = CompletableFuture.supplyAsync(() -> {
                 AsyncLoadContext.begin();
                 try {
-                    return task.get();
+                    //~ if >1.21.11 '.getName()' -> '.name()' {
+                    return LitematicaSchematic.createFromFile(entry.getDirectory(), entry.name());
+                    //~}
                 }
                 finally {
                     AsyncLoadContext.end();
                 }
-            });
-            asa$future.whenComplete((schematic, e) -> {
-                if (e != null || schematic == null) {
-                    MCUtils.executeTask(() -> {
-                        String errMsg = e != null ? e.getMessage() : "No Exception";
-                        this.gui.addMessage(Message.MessageType.ERROR, "asa.asyncLitematicaLoad.err", errMsg);
-                        ChatHelper.actionBar(Component.translatable("asa.asyncLitematicaLoad.err", errMsg));
-                    });
-                    AsaMod.LOGGER.error("Error when load async", e);
+            }, ThreadUtils.THREAD_POOL);
+            this.asa$future.whenComplete((schematic, e) -> MCUtils.executeTask(() -> {
+                Throwable error = e instanceof CompletionException && e.getCause() != null ? e.getCause() : e;
+                if (error != null || schematic == null) {
+                    String errMsg = error != null && error.getMessage() != null ? error.getMessage() : "null schematic";
+                    this.gui.addMessage(Message.MessageType.ERROR, "asa.asyncLitematicaLoad.err", errMsg);
+                    ChatHelper.actionBar(Component.translatable("asa.asyncLitematicaLoad.err", errMsg));
+                    AsaMod.LOGGER.error("Error when load async", error);
                 }
                 else {
-                    MCUtils.executeTask(() -> {
+                    this.asa$preloadedSchematic = schematic;
+                    this.asa$preloadedEntry = entry;
+                    this.asa$replaying = true;
+                    try {
+                        this.actionPerformedWithButton(button, mouseButton);
                         ChatHelper.actionBar(Component.translatable("asa.asyncLitematicaLoad.complete"));
-                        isLoading = true;
-                        cachedSchematic = schematic;
-                        this.actionPerformedWithButton(null, 0);
-                        isLoading = false;
-                    });
+                    }
+                    finally {
+                        this.asa$replaying = false;
+                        this.asa$preloadedSchematic = null;
+                        this.asa$preloadedEntry = null;
+                    }
                 }
-            });
+            }));
         }
         else {
             this.gui.addMessage(Message.MessageType.WARNING, "asa.asyncLitematicaLoad.working");
@@ -137,6 +148,3 @@ public abstract class GuiSchematicLoad_Mixin {
 /*@org.spongepowered.asm.mixin.Mixin(io.github.jfglzs.asa.utils.DummyClass.class)
 public class GuiSchematicLoad_Mixin {}
 *///?}
-
-
-

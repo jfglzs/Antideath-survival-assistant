@@ -18,12 +18,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Mixin(LitematicaSchematic.class)
 public abstract class LitematicaSchematic_Mixin {
@@ -33,17 +34,29 @@ public abstract class LitematicaSchematic_Mixin {
             method = "convertTileEntities_to_1_20_5"
     )
     private Map<?, ?> convertTileEntities_to_1_20_5(Map<?, ?> oldTE, int minecraftDataVersion, Operation<Map<?, ?>> original) {
-        if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue())
+        if (!Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || oldTE.isEmpty())
             return original.call(oldTE, minecraftDataVersion);
 
         var list = new ArrayList<>(oldTE.entrySet());
         var results = new ConcurrentHashMap<>(oldTE.size());
-        int threads = Configs.Optimizations.ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT.getIntegerValue();
+        int threads = Math.max(1, Math.min(Configs.Optimizations.ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT.getIntegerValue(), list.size()));
+        int batchSize = Math.max(1, (list.size() + threads - 1) / threads);
+        boolean trackProgress = AsyncLoadContext.isActive();
 
-        ThreadUtils.parallel(list, threads, Math.max(1, list.size() / threads), entries -> {
-            var result = new HashMap<>();
-            entries.forEach(entry -> result.put(entry.getKey(), entry.getValue()));
-            results.putAll(original.call(result, minecraftDataVersion));
+        ThreadUtils.parallel(list, threads, batchSize, entries -> {
+            if (trackProgress) {
+                AsyncLoadContext.begin();
+            }
+            try {
+                var result = new HashMap<>();
+                entries.forEach(entry -> result.put(entry.getKey(), entry.getValue()));
+                results.putAll(original.call(result, minecraftDataVersion));
+            }
+            finally {
+                if (trackProgress) {
+                    AsyncLoadContext.end();
+                }
+            }
         });
 
         return results;
@@ -57,52 +70,63 @@ public abstract class LitematicaSchematic_Mixin {
             )
     )
     void info(Logger instance, String s, Object ob1, Object ob2, Operation<?> original) {
-        if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue())
+        if (!Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue())
             instance.info(s, ob1, ob2);
+    }
+
+    @Inject(
+            method = {"readSubRegionsFromData", "readSubRegionsFromNBT"},
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;convertTileEntities_to_1_20_5(Ljava/util/Map;I)Ljava/util/Map;"
+            )
+    )
+    private void asa$startRegionProgress(CallbackInfo ci,
+                                         @Local(name = "regionName") String regionName,
+                                         @Local(name = "tiles") Map<?, ?> tiles) {
+        if (Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() && AsyncLoadContext.isActive() && tiles != null) {
+            asa$curRegion = new RegionInfo(regionName, tiles.size(), new AtomicInteger(0), new AtomicLong(0));
+        }
     }
 
     @Inject(
             method = "convertTileEntities_to_1_20_5",
             at = @At(
                     value = "INVOKE",
-                    target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+                    target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+                    shift = At.Shift.AFTER
             )
     )
     private void convertTileEntities_to_1_20_5(CallbackInfoReturnable<?> cir) {
         asa$updateProgress();
     }
 
-    @SuppressWarnings("all")
-    @ModifyVariable(
-            method = {"readSubRegionsFromData", "readSubRegionsFromNBT"},
-            at = @At("STORE"),
-            name = "tiles",
-            require = 1
-    )
-    private Map<?, ?> modifyTiles(Map<?, ?> tiles, @Local(name = "regionName") String regionName) {
-        if (tiles != null)
-            asa$curRegion = new RegionInfo(regionName, tiles.size(), new AtomicInteger(0));
-
-        return tiles;
-    }
-
     @Unique
     private void asa$updateProgress() {
-        if (! Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || ! AsyncLoadContext.isActive())
+        if (!Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || !AsyncLoadContext.isActive())
             return;
 
         RegionInfo region = asa$curRegion;
 
-        if (region == null || region.total <= 0)
+        if (region == null || region.total() <= 0)
             return;
 
-        double progressValue = (double) region.cur.incrementAndGet() / region.total;
-        String progressText = "[ASA] FixingRegion -> [%s]".formatted(region.regionName);
+        int current = region.cur().incrementAndGet();
+        if (current > region.total())
+            return;
+
+        long now = System.currentTimeMillis();
+        long last = region.lastUpdate().get();
+        if (current < region.total() && (now - last < 50 || !region.lastUpdate().compareAndSet(last, now)))
+            return;
+
+        double progressValue = (double) current / region.total();
+        String progressText = "[ASA] FixingRegion -> [%s]".formatted(region.regionName());
         Component progress = ProgressBar.getProgress(progressValue, progressText);
         MCUtils.executeTask(() -> ChatHelper.actionBar(progress));
     }
 
-    static record RegionInfo(String regionName, int total, AtomicInteger cur) {
+    static record RegionInfo(String regionName, int total, AtomicInteger cur, AtomicLong lastUpdate) {
     }
 }
 //?} else {
@@ -111,4 +135,3 @@ public abstract class LitematicaSchematic_Mixin {
 
 }
 *///?}
-
