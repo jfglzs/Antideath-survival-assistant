@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import fi.dy.masa.litematica.data.DataManager;
 import io.github.jfglzs.asa.config.Configs;
-import io.github.jfglzs.asa.utils.LitematicaLoadCompat;
 import io.github.jfglzs.asa.utils.ThreadUtils;
 import org.spongepowered.asm.mixin.Mixin;
 

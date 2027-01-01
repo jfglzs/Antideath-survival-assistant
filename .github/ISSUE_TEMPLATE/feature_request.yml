@@ -48,5 +48,5 @@ body:
       label: Confirmation
       description: Please confirm
       options:
-        - label: do not confirm
+        - label: I do not ensure that using AI in coding and reviewed (我未确认使用AI进行代码修改并且对代码进行完全审核并确认无误)
           required: false

@@ -34,7 +34,8 @@ public abstract class GuiSchematicLoadAsync_Mixin {
             at = @At(
                     value = "INVOKE",
                     target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;createFromFile(Ljava/nio/file/Path;Ljava/lang/String;)Lfi/dy/masa/litematica/schematic/LitematicaSchematic;"
-            )
+            ),
+            require = 0
     )
     private LitematicaSchematic asa$trackNativePreload(Path dir, String fileName, Operation<LitematicaSchematic> original) {
         if (!Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue()) {
@@ -60,7 +61,8 @@ public abstract class GuiSchematicLoadAsync_Mixin {
 
     @Inject(
             method = "schematicLoadPostAction",
-            at = @At("RETURN")
+            at = @At("RETURN"),
+            require = 0
     )
     private void asa$onNativePostActionReturn(CallbackInfoReturnable<Boolean> cir) {
         if (Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue()) {

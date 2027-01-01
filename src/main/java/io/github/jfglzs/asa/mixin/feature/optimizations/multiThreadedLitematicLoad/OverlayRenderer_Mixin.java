@@ -5,7 +5,6 @@ import fi.dy.masa.litematica.render.OverlayRenderer;
 import fi.dy.masa.litematica.schematic.placement.SchematicPlacement;
 import fi.dy.masa.litematica.selection.Box;
 import io.github.jfglzs.asa.config.Configs;
-import io.github.jfglzs.asa.utils.LitematicaLoadCompat;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -29,7 +28,7 @@ public class OverlayRenderer_Mixin {
             at = @At("TAIL")
     )
     private void OverlayRenderer(CallbackInfo ci) {
-        if (Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || LitematicaLoadCompat.isNativeAsyncLoad()) {
+        if (Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue()) {
             this.placements = new ConcurrentHashMap<>();
         }
     }

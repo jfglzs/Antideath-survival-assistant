@@ -7,11 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import fi.dy.masa.litematica.schematic.LitematicaSchematic;
 import io.github.jfglzs.asa.config.Configs;
-import io.github.jfglzs.asa.utils.AsyncLoadContext;
-import io.github.jfglzs.asa.utils.ChatHelper;
-import io.github.jfglzs.asa.utils.MCUtils;
-import io.github.jfglzs.asa.utils.ProgressBar;
-import io.github.jfglzs.asa.utils.ThreadUtils;
+import io.github.jfglzs.asa.utils.*;
 import net.minecraft.network.chat.Component;
 import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
@@ -39,23 +35,22 @@ public abstract class LitematicaSchematic_Mixin {
 
         var list = new ArrayList<>(oldTE.entrySet());
         var results = new ConcurrentHashMap<>(oldTE.size());
-        int threads = Math.max(1, Math.min(Configs.Optimizations.ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT.getIntegerValue(), list.size()));
+        int threads = Math.clamp(Configs.Optimizations.ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT.getIntegerValue(), 1, list.size());
         int batchSize = Math.max(1, (list.size() + threads - 1) / threads);
         boolean trackProgress = AsyncLoadContext.isActive();
 
         ThreadUtils.parallel(list, threads, batchSize, entries -> {
-            if (trackProgress) {
+            if (trackProgress)
                 AsyncLoadContext.begin();
-            }
+
             try {
                 var result = new HashMap<>();
                 entries.forEach(entry -> result.put(entry.getKey(), entry.getValue()));
                 results.putAll(original.call(result, minecraftDataVersion));
             }
             finally {
-                if (trackProgress) {
+                if (trackProgress)
                     AsyncLoadContext.end();
-                }
             }
         });
 

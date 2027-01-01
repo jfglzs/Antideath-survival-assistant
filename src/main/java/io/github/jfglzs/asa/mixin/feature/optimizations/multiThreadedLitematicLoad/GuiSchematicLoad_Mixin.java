@@ -57,7 +57,8 @@ public abstract class GuiSchematicLoad_Mixin {
             at = @At(
                     value = "INVOKE",
                     target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;createFromFile(Ljava/nio/file/Path;Ljava/lang/String;)Lfi/dy/masa/litematica/schematic/LitematicaSchematic;"
-            )
+            ),
+            require = 0
     )
     private LitematicaSchematic createFromFile(Path dir, String fileName,
                                                Operation<LitematicaSchematic> original) {
