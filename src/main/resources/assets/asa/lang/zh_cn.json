@@ -263,14 +263,17 @@
   "asa.asyncLitematicaLoad.working": "[ASA] 投影正在加载请等待加载任务执行完成",
   "asa.asyncLitematicaLoad.complete": "[ASA] 加载完成",
   "asa.asyncLitematicaLoad.err": "[ASA] 原理图加载失败 %s",
-  "asa.gui.button.servuxReconnect": "更新",
   "asa.opts.servux.auto": "自动",
   "asa.opts.servux.passthrough": "直传",
   "asa.opts.servux.to_legacy": "新转旧",
+  "asa.gui.button.servuxReconnect": "更新",
   "asa.config.all.name.servuxConvertMode": "Servux 发包转换模式",
-  "asa.config.all.comment.servuxConvertMode": "Servux 协议转换模式：自动（握手探测）、直传（不转换）、新转旧（新版客户端连旧版 Servux）",
-  "asa.config.all.name.servuxLitematicaTaskToCmd": "投影旧版不支持任务转指令",
-  "asa.config.all.comment.servuxLitematicaTaskToCmd": "转旧版 Servux 时，将旧版不支持的投影创造模式填充/替换/删除任务自动转为原版指令执行",
-  "asa.config.all.name.servuxReconnectLitematica": "更新投影 Servux 连接",
-  "asa.config.all.comment.servuxReconnectLitematica": "触发后令投影（Litematica）重新尝试连接服务端 Servux"
+  "asa.config.all.comment.servuxConvertMode": "控制 Servux 协议转换模式：自动(1-RTT 探测旧版服务端)、直传(不干预)、新转旧(强制转换)。",
+  "asa.config.all.prettyName.servuxConvertMode": "Servux 发包转换模式",
+  "asa.config.all.name.servuxLitematicaTaskToCmd": "Servux 投影旧版任务转指令",
+  "asa.config.all.comment.servuxLitematicaTaskToCmd": "当 Servux 处于新转旧模式时，将旧版 Servux 不支持的投影创造模式填充/替换/删除任务自动转为原版 /fill 指令执行。",
+  "asa.config.all.prettyName.servuxLitematicaTaskToCmd": "Servux 投影旧版任务转指令",
+  "asa.config.all.name.servuxReconnectLitematica": "更新 Servux 投影连接",
+  "asa.config.all.comment.servuxReconnectLitematica": "点击“更新”按钮后重置探测缓存，令投影（Litematica）重新尝试连接服务端 Servux。",
+  "asa.config.all.prettyName.servuxReconnectLitematica": "更新 Servux 投影连接"
 }

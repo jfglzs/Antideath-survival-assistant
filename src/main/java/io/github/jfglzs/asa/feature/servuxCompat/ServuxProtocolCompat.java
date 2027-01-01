@@ -45,7 +45,7 @@ public final class ServuxProtocolCompat {
     private static final String IN_HANDLER = "asa_servux_in";
     private static final String OUT_HANDLER = "asa_servux_out";
     private static final String CH_STRUCT = "servux:structures";
-    private static final String CH_HUD = "servux:hud_data";
+    private static final String CH_HUD = "servux:hud_metadata";
     private static final String CH_ENTITY = "servux:entity_data";
     private static final String CH_LITEMATIC = "servux:litematics";
     private static final String CH_TWEAKS = "servux:tweaks";
@@ -92,8 +92,6 @@ public final class ServuxProtocolCompat {
 
     /** 点击“更新”按钮触发：重置探测缓存并让 Litematica 重新尝试连接服务端 Servux */
     public static void reconnectLitematica() {
-        ACTIVE_MODES.clear();
-        CLIENT_VERS.clear();
         Minecraft mc = Minecraft.getInstance();
         if (!FabricLoader.getInstance().isModLoaded("litematica") || mc.level == null || mc.hasSingleplayerServer()) {
             ChatHelper.actionBar(ChatHelper.c("y 仅多人服务器且加载投影时可重连 Servux"));
@@ -101,7 +99,10 @@ public final class ServuxProtocolCompat {
         }
         try {
             EntityDataManager mgr = EntityDataManager.getInstance();
-            mgr.reset(true);       // 清除旧状态与 VERSION_MISMATCH 锁
+            ACTIVE_MODES.remove(CH_LITEMATIC);
+            CLIENT_VERS.remove(CH_LITEMATIC);
+            mgr.reset(true);       // 清除旧连接状态与失败计数
+            mgr.reset(false);      // 恢复当前客户端世界引用与 OP 检查状态
             mgr.onWorldPre();      // 重新注册接收器
             mgr.requestMetadata(); // 立即发送新的 Metadata 握手请求
             ChatHelper.actionBar(ChatHelper.c("g 已令投影重新尝试连接服务端 Servux"));
@@ -173,19 +174,19 @@ public final class ServuxProtocolCompat {
             boolean legacyToModern = s2c;
             return switch (ch) {
                 case CH_STRUCT -> switch (type) {
-                    case 1, 3 -> List.of(rewriteVer(type, in, legacyToModern ? 3 : 2));
+                    case 1, 3 -> List.of(rewriteVer(type, in, legacyToModern ? modernVer(ch) : legacyVer(ch)));
                     case 2 -> translateSplit(ch, type, in, s2c, legacyToModern, false);
                     case 4 -> List.of(payload);
                     default -> dropUnsupported(ch, type, s2c);
                 };
                 case CH_HUD -> switch (type) {
-                    case 1, 2 -> List.of(rewriteVer(type, in, legacyToModern ? 3 : 2));
+                    case 1, 2 -> List.of(rewriteVer(type, in, legacyToModern ? modernVer(ch) : legacyVer(ch)));
                     case 3, 4, 5, 6, 7, 8 -> List.of(convertNbt(type, in, legacyToModern, 0));
                     case 11 -> translateSplit(ch, type, in, s2c, legacyToModern, false);
                     default -> dropUnsupported(ch, type, s2c); // 含新版 9 号注销回复包
                 };
                 case CH_ENTITY, CH_TWEAKS, CH_LITEMATIC -> switch (type) {
-                    case 1, 2 -> List.of(rewriteVer(type, in, legacyToModern ? 2 : 1));
+                    case 1, 2 -> List.of(rewriteVer(type, in, legacyToModern ? modernVer(ch) : legacyVer(ch)));
                     case 3 -> List.of(prependZeroVarIntAndCopy(type, in, 8)); // C2S BlockEntityRequest 补旧版 txId
                     case 4 -> List.of(prependZeroVarIntAndCopy(type, in, -1)); // C2S EntityRequest 补旧版 txId
                     case 5 -> List.of(convertNbt(type, in, legacyToModern, 1)); // long pos + NBT
@@ -342,6 +343,20 @@ public final class ServuxProtocolCompat {
         byte[] bytes() { return out.toByteArray(); }
     }
 
+    private record Payload(String channel, byte[] body) {}
+
+    private static Payload readPayload(ByteBuf source, int packetId) {
+        ByteBuf view = source.duplicate();
+        try {
+            if (VarInt.read(view) != packetId) return null;
+            String channel = new FriendlyByteBuf(view).readUtf(32767);
+            return CHANNELS.contains(channel) ? new Payload(channel, toBytes(view)) : null;
+        } catch (RuntimeException ignored) {
+            // 解析失败时透传，原包的读取位置和引用计数均未改变。
+            return null;
+        }
+    }
+
     private static final class Inbound extends ChannelInboundHandlerAdapter {
         private final ServuxProtocolCompat inst;
         Inbound(ServuxProtocolCompat inst) { this.inst = inst; }
@@ -352,18 +367,13 @@ public final class ServuxProtocolCompat {
                 ctx.fireChannelRead(msg);
                 return;
             }
-            int idx = buf.readerIndex();
-            if (VarInt.read(buf) == S2C_ID) {
-                String ch = new FriendlyByteBuf(buf).readUtf(32767);
-                if (CHANNELS.contains(ch)) {
-                    byte[] body = toBytes(buf);
-                    buf.release();
-                    for (byte[] out : inst.translate(ch, body, true)) ctx.fireChannelRead(frame(ctx, S2C_ID, ch, out));
-                    return;
-                }
+            Payload packet = readPayload(buf, S2C_ID);
+            if (packet == null) {
+                ctx.fireChannelRead(msg);
+                return;
             }
-            buf.readerIndex(idx);
-            ctx.fireChannelRead(msg);
+            buf.release();
+            for (byte[] out : inst.translate(packet.channel(), packet.body(), true)) ctx.fireChannelRead(frame(ctx, S2C_ID, packet.channel(), out));
         }
 
         @Override public void channelInactive(ChannelHandlerContext ctx) throws Exception { inst.reset(); super.channelInactive(ctx); }
@@ -379,22 +389,17 @@ public final class ServuxProtocolCompat {
                 ctx.write(msg, promise);
                 return;
             }
-            int idx = buf.readerIndex();
-            if (VarInt.read(buf) == C2S_ID) {
-                String ch = new FriendlyByteBuf(buf).readUtf(32767);
-                if (CHANNELS.contains(ch)) {
-                    byte[] body = toBytes(buf);
-                    buf.release();
-                    List<byte[]> outs = inst.translate(ch, body, false);
-                    if (outs.isEmpty()) { promise.trySuccess(); return; }
-                    for (int i = 0; i < outs.size(); i++) {
-                        ctx.write(frame(ctx, C2S_ID, ch, outs.get(i)), i == outs.size() - 1 ? promise : ctx.voidPromise());
-                    }
-                    return;
-                }
+            Payload packet = readPayload(buf, C2S_ID);
+            if (packet == null) {
+                ctx.write(msg, promise);
+                return;
             }
-            buf.readerIndex(idx);
-            ctx.write(msg, promise);
+            buf.release();
+            List<byte[]> outs = inst.translate(packet.channel(), packet.body(), false);
+            if (outs.isEmpty()) { promise.trySuccess(); return; }
+            for (int i = 0; i < outs.size(); i++) {
+                ctx.write(frame(ctx, C2S_ID, packet.channel(), outs.get(i)), i == outs.size() - 1 ? promise : ctx.voidPromise());
+            }
         }
     }
 }
