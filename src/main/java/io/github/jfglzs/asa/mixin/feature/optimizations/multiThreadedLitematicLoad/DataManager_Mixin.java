@@ -16,7 +16,7 @@ public class DataManager_Mixin {
     //~ if >= 26.4 'static void' -> 'void' {
     private static void load(Operation<Void> original) {
     //~}
-        if (Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() && !LitematicaLoadCompat.isNativeAsyncLoad()) {
+        if (Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue()) {
             ThreadUtils.runAsync(original::call);
         }
         else {
@@ -28,7 +28,7 @@ public class DataManager_Mixin {
             method = "fromJson"
     )
     private void fromJson(JsonObject obj, Operation<Void> original) {
-        if (!Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue() || LitematicaLoadCompat.isNativeAsyncLoad()) {
+        if (!Configs.Optimizations.ASYNC_LITEMATICA_LOAD.getBooleanValue()) {
             original.call(obj);
             return;
         }
