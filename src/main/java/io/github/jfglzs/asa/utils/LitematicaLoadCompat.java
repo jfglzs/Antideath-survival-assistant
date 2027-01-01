@@ -39,9 +39,9 @@ public final class LitematicaLoadCompat {
 
     private static Architecture detectArchitecture() {
         ClassLoader loader = LitematicaLoadCompat.class.getClassLoader();
-        boolean preAction = false;
-        boolean postAction = false;
-        boolean legacyAction = false;
+        boolean preAction;
+        boolean postAction;
+        boolean legacyAction;
 
         try (InputStream stream = loader.getResourceAsStream(BUTTON_LISTENER_RESOURCE)) {
             if (stream == null) {

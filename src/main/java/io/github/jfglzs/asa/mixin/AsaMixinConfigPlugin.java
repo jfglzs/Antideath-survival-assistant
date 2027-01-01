@@ -17,10 +17,7 @@ public class AsaMixinConfigPlugin implements IMixinConfigPlugin {
             ASYNC_PACKAGE + "LitematicaSchematic_Mixin",
             ASYNC_PACKAGE + "OverlayRenderer_Mixin",
             ASYNC_PACKAGE + "GuiSchematicLoad_Mixin",
-            ASYNC_PACKAGE + "GuiSchematicLoadAsync_Mixin",
-            "io.github.jfglzs.asa.mixin.feature.disables.disableSubtitle.MaterialListHudRenderer_Mixin",
-            "io.github.jfglzs.asa.mixin.feature.functions.customLitematicaBlockReplace.WorldUtils_Mixin",
-            "io.github.jfglzs.asa.mixin.feature.functions.servuxCompat.ToolUtils_Mixin"
+            ASYNC_PACKAGE + "GuiSchematicLoadAsync_Mixin"
     );
 
     @Override
