@@ -1,6 +1,5 @@
 package io.github.jfglzs.asa.utils;
 
-import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
@@ -8,8 +7,6 @@ import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.tree.CommandNode;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
-import net.minecraft.commands.CommandSource;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -21,13 +18,18 @@ public class CommandUtils {
     public static CompletableFuture<Suggestions> getSuggestions(String command) {
         var mc = Minecraft.getInstance().getConnection();
 
+        //? if < 26.4 {
         var dispatcher = mc.getCommands();
-
         var source = mc.getSuggestionsProvider();
-
-        ParseResults<ClientSuggestionProvider> parse = dispatcher.parse(command, source);
+        var parse = dispatcher.parse(command, source);
 
         return dispatcher.getCompletionSuggestions(parse);
+        //?} else {
+        /*var box = mc.commandSuggestions();
+        var source = mc.getSuggestionsProvider();
+
+        return box.parse(command, source).computeSuggestions();
+        *///?}
     }
 
     public static CommandNode<?> getCommand(String command) {
