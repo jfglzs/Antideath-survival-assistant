@@ -15,6 +15,7 @@ import io.github.jfglzs.asa.utils.*;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import org.apache.commons.lang3.StringUtils;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -107,11 +108,16 @@ public class PlayerManipulateCommand {
 
     private static CompletableFuture<Suggestions> getActionSuggestions(CommandContext<FabricClientCommandSource> sp,
                                                                        SuggestionsBuilder c) {
-        String parsedCommand = parseCommand("x", "");
+        String action = StringArgumentType.getString(sp, "action");
+        String splittedAction = action.split(" ", 2)[0];
+        String parsedCommand = parseCommand("x", action);
         return CommandUtils.getSuggestions(parsedCommand).thenApply(suggestions -> {
             for (Suggestion s : suggestions.getList()) {
                 String text = s.getText().replace(" ", "");
-                c.suggest(text);
+                if (action.contains(" "))
+                    c.suggest(splittedAction + " " + text);
+                else
+                    c.suggest(text);
             }
             return c.build();
         });
