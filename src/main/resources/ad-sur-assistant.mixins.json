@@ -69,6 +69,6 @@
     "feature.optimizations.optItemFrame.ClientPacketListener_Mixin",
     "feature.optimizations.optItemFrame.EntityRenderer_Mixin",
     "feature.optimizations.optItemFrame.ItemFrameRenderer_Mixin",
-    "feature.optimizations.optSignText.LocalPlayer_Mixin"
+    "feature.optimizations.optSignText.Minecraft_Mixin"
   ]
 }

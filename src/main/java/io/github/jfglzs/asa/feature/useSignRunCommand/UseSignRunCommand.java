@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
 import net.minecraft.world.phys.BlockHitResult;
 import java.util.List;
 
@@ -30,15 +31,13 @@ public class UseSignRunCommand {
                 LocalPlayer player = MCUtils.getLocalPlayer();
                 if (! player.isShiftKeyDown())
                     return packet;
+
                 BlockPos pos = hitResult.getBlockPos();
                 ClientLevel level = MCUtils.getLevel();
                 BlockEntity entity = level.getBlockEntity(pos);
                 if (entity instanceof SignBlockEntity sign && LIMITER.tryAcquire()) {
-                    //? if >=26.3 {
-                    /*List<Component> messages = sign.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT).getMessages(false);
-                     *///?} else {
-                    Component[] messages = sign.getFrontText().getMessages(false);
-                    //?}
+                    SignText text = MCUtils.getTextByPlayerFacing(sign, player);
+                    var messages = text.getMessages(false);
                     for (Component component : messages) {
                         String command = component.getString();
                         if (! command.startsWith("/"))

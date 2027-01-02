@@ -1,27 +1,24 @@
 package io.github.jfglzs.asa.utils;
 
-
 import io.github.jfglzs.asa.AsaMod;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.NonNullList;
-import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-//~ if < 1.21.11 'Identifier' -> 'ResourceLocation' {
-import net.minecraft.resources.Identifier;
-import org.spongepowered.asm.mixin.Unique;
 
-import java.util.concurrent.CompletableFuture;
+//~ if <1.21.11 'Identifier' -> 'ResourceLocation' {
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
 //~}
 
 public class MCUtils {
@@ -73,7 +70,7 @@ public class MCUtils {
         String id = blockID;
         if (id.contains("minecraft"))
             id = id.replace("minecraft:", "");
-        //? if >= 1.21.11 {
+        //? if >=1.21.11 {
         var identifier = Identifier.withDefaultNamespace(id);
         //?} else {
         /*var identifier = ResourceLocation.withDefaultNamespace(id);
@@ -83,11 +80,11 @@ public class MCUtils {
         //~}
     }
 
-        public static Item getItem(String blockID) {
+    public static Item getItem(String blockID) {
         String id = blockID;
         if (id.contains("minecraft"))
             id = id.replace("minecraft:", "");
-        //? if >= 1.21.11 {
+        //? if >=1.21.11 {
         var identifier = Identifier.withDefaultNamespace(id);
         //?} else {
         /*var identifier = ResourceLocation.withDefaultNamespace(id);
@@ -98,13 +95,13 @@ public class MCUtils {
     }
 
     public static Screen getScreen() {
-        //~ if >= 26.2 '.screen' -> '.gui.screen()' {
+        //~ if >=26.2 '.screen' -> '.gui.screen()' {
         return MC.gui.screen();
         //~}
     }
 
     public static void setScreen(Screen screen) {
-        //~ if >= 26.2 'setScreen' -> 'setScreenAndShow' {
+        //~ if >=26.2 'setScreen' -> 'setScreenAndShow' {
         MC.setScreenAndShow(screen);
         //~}
     }
@@ -125,25 +122,21 @@ public class MCUtils {
         ClientLevel level = MCUtils.getLevel();
         if (level == null)
             return;
-        //? if < 1.21.8 {
+        //? if <1.21.8 {
         /*level.disconnect();
-         *///?} else if < 1.21.10 {
+         *///?} else if <1.21.10 {
         /*level.disconnect(ClientLevel.DEFAULT_QUIT_MESSAGE);
          *///?} else {
         MCUtils.getMinecraft().disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE);
         //?}
     }
 
-    public static void connectToServer(String server, ServerAddress ipAddr) {
-        ConnectScreen.startConnecting(null, MCUtils.getMinecraft(), ipAddr, new ServerData(server, ipAddr.getHost(), ServerData.Type.OTHER), false, null);
-    }
-
     public static ClientPacketListener getConnection() {
         return MCUtils.getMinecraft().getConnection();
     }
 
-    public static CompletableFuture<Void> executeTask(Runnable toRun) {
-        return MC.submit(toRun);
+    public static void executeTask(Runnable toRun) {
+        MC.submit(toRun);
     }
 
     public static long pack(int x, int y, int z) {
@@ -161,5 +154,25 @@ public class MCUtils {
             }
         }
         return true;
+    }
+
+    public static SignText getText(SignBlockEntity sbe, boolean isFront) {
+        //? if <26.3 {
+        return sbe.getText(isFront);
+        //?} else {
+        // return isFront ? sbe.getText(net.minecraft.world.level.block.entity.SignTextSlot.FRONT) : sbe.getText(net.minecraft.world.level.block.entity.SignTextSlot.BACK);
+        //?}
+    }
+
+    public static SignText getTextByPlayerFacing(SignBlockEntity sbe, Player player) {
+        return MCUtils.getText(sbe, MCUtils.getPlayerSignFacing(sbe, player));
+    }
+
+    private static boolean getPlayerSignFacing(SignBlockEntity sbe, Player player) {
+        //? if <26.3 {
+        return sbe.isFacingFrontText(player);
+        //?} else {
+        //return sbe.getSlotPlayerIsFacing(player) == net.minecraft.world.level.block.entity.SignTextSlot.FRONT;
+        //?}
     }
 }

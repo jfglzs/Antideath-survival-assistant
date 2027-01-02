@@ -1,5 +1,7 @@
 package io.github.jfglzs.asa.mixin.feature.optimizations.optSignText;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import io.github.jfglzs.asa.config.Configs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
@@ -9,9 +11,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(SignText.class)
+@Mixin(value = SignText.class, priority = 1)
 public class SignText_Mixin {
     @Unique private boolean asa$HasText = false;
 
@@ -33,14 +34,15 @@ public class SignText_Mixin {
         }
     }
 
-    @Inject(
-            method = "hasMessage",
-            at = @At("HEAD"),
-            cancellable = true
+    @WrapMethod(
+            method = "hasMessage"
     )
-    private void hasMessage(CallbackInfoReturnable<Boolean> cir) {
-        if (Configs.Optimizations.OPT_SIGN_TEXT.getBooleanValue()) {
-            cir.setReturnValue(asa$HasText);
-        }
+    //~ if >= 26.3 'net.minecraft.world.entity.player.Player arg' -> 'boolean arg' {
+    private boolean hasMessage(net.minecraft.world.entity.player.Player arg, Operation<Boolean> original) {
+    //~}
+        if (Configs.Optimizations.OPT_SIGN_TEXT.getBooleanValue())
+                return asa$HasText;
+
+        return original.call(arg);
     }
 }
