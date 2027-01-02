@@ -1,18 +1,14 @@
 package io.github.jfglzs.asa.utils;
 
-import io.github.jfglzs.asa.AsaMod;
 import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Queue;
 import java.util.concurrent.*;
-import java.util.concurrent.locks.LockSupport;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class ThreadUtils {
-    public static final Minecraft MC = Minecraft.getInstance();
     public static final ExecutorService THREAD_POOL = Executors.newCachedThreadPool(r -> {
         Thread t = new Thread(r);
         t.setDaemon(true);
@@ -58,8 +54,6 @@ public class ThreadUtils {
                         break;
                     }
                     catch (InterruptedException ignored) {
-                        // Litematica's daemon handler interrupts threads in WAITING state to wake them;
-                        // ignore external interrupts here and keep waiting for subtasks to finish.
                         interrupted = true;
                     }
                     catch (ExecutionException e) {

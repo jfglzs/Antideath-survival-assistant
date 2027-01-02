@@ -1,6 +1,5 @@
 {
   "required": true,
-  "plugin": "io.github.jfglzs.asa.mixin.AsaMixinConfigPlugin",
   "package": "io.github.jfglzs.asa.mixin",
   "compatibilityLevel": "${compatibility_level}",
   "mixins": [
