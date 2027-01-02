@@ -12,11 +12,14 @@ import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 //~ if < 1.21.11 'Identifier' -> 'ResourceLocation' {
 import net.minecraft.resources.Identifier;
+import org.spongepowered.asm.mixin.Unique;
 
 import java.util.concurrent.CompletableFuture;
 //~}
@@ -149,5 +152,14 @@ public class MCUtils {
         long lz = z & 0x7FFFFFFL;        // 27 bit
 
         return lx | (ly << 27) | (lz << 36);
+    }
+
+    public static boolean isContainerEmpty(NonNullList<ItemStack> items) {
+        for (ItemStack item : items) {
+            if (! item.isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

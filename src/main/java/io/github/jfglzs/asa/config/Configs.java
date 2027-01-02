@@ -12,9 +12,7 @@ import io.github.jfglzs.asa.config.options.AutoCleanWasteMode;
 import io.github.jfglzs.asa.config.options.FakePlayerKillAuraMode;
 import io.github.jfglzs.asa.config.options.ItemFrameVisibility;
 import io.github.jfglzs.asa.config.options.LowHealthSendMode;
-import io.github.jfglzs.asa.config.options.ServuxConvertMode;
 //? if >=1.21.11 {
-import io.github.jfglzs.asa.feature.servuxCompat.ServuxProtocolCompat;
 //?}
 
 import java.io.File;
@@ -104,6 +102,7 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.OPTIMIZATIONS) public static final ConfigBooleanHotkeyed FAST_MODEL_RENDER = new ConfigBooleanHotkeyed("fastModelRender", false, "", "").apply(ALL);
         @Config(tab = Tab.OPTIMIZATIONS) public static final ConfigBooleanHotkeyed ASYNC_LITEMATICA_LOAD = new ConfigBooleanHotkeyed("asyncLitematicaLoad", false, "", "").apply(ALL);
         @Config(tab = Tab.OPTIMIZATIONS) public static final ConfigInteger ASYNC_LITEMATICA_LOAD_THREAD_AMOUNT = new ConfigInteger("asyncLitematicaLoadThreadAmount", 2, 1, Hardware.PROCESSOR.getLogicalProcessorCount(), "", "").apply(ALL);
+        @Config(tab = Tab.OPTIMIZATIONS) public static final ConfigBooleanHotkeyed BLOCKENTITY_OPTIMIZATION = new ConfigBooleanHotkeyed("blockEntityOptimization", false, "", "").apply(ALL);
     }
 
     public static class Lists {
@@ -127,6 +126,7 @@ public class Configs implements IConfigHandler {
 
     public static class Commands {
         @Config(tab = Tab.COMMAND) public static final ConfigBooleanHotkeyed PLAYER_MANIPULATE_COMMAND = new ConfigBooleanHotkeyed("commandPm", false, "", "").apply(ALL);
+        @Config(tab = Tab.COMMAND) public static final ConfigString PLAYER_MANIPULATE_COMMAND_BASE_CMD = new ConfigString("commandPmBaseCmd", "player {player} {action}", "", "").apply(ALL);
         @Config(tab = Tab.COMMAND) public static final ConfigDouble PLAYER_MANIPULATE_BY_RANGE = new ConfigDouble("commandPmByRange", 4, 1, 64, "").apply(ALL);
         @Config(tab = Tab.COMMAND) public static final ConfigInteger PLAYER_MANIPULATE_COMMAND_WAIT_TIME = new ConfigInteger("commandPmExecutionCooldown", 10, 1, 1000, "").apply(ALL);
         @Config(tab = Tab.COMMAND) public static final ConfigString PLAYER_MANIPULATE_COMMAND_DEFAULT_PREFIX = new ConfigString("commandPmPrefix", "bot_").apply(ALL);
@@ -190,11 +190,5 @@ public class Configs implements IConfigHandler {
         @Config(tab = Tab.FUNCTIONS) public static final ConfigHotkey TRIGGER_SILENT_ITEM_OUT = new ConfigHotkey("triggerItemSilentTakeOut", "", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigString SILENT_ITEM_OUT_ITEM_ID = new ConfigString("itemSilentTakeOutItem", "minecraft:air", "").apply(ALL);
         @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SILENT_ITEM_RESTROCK = new ConfigBooleanHotkeyed("silentItemBoxRestrock", false, "", "").apply(ALL);
-        //? if >=1.21.11 {
-        @Config(tab = Tab.FUNCTIONS) public static final ConfigOptionList SERVUX_CONVERT_MODE = new ConfigOptionList("servuxConvertMode", ServuxConvertMode.AUTO).apply(ALL);
-        @Config(tab = Tab.FUNCTIONS) public static final ConfigBooleanHotkeyed SERVUX_LITEMATICA_TASK_TO_CMD = new ConfigBooleanHotkeyed("servuxLitematicaTaskToCmd", true, "", "").apply(ALL);
-        @Config(tab = Tab.FUNCTIONS) public static final ConfigOptionList SERVUX_RECONNECT_LITEMATICA = new ConfigOptionList("servuxReconnectLitematica", ServuxProtocolCompat.RECONNECT_ACTION).apply(ALL);
-        //?}
-
     }
 }
