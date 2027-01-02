@@ -212,6 +212,10 @@
   "asa.config.all.comment.commandPmByRange": "按范围模式（BY_RANGE_PING / BY_RANGE_PREFIX）选择假人时的半径，单位：方块。",
   "asa.config.all.name.fakeKillAuraMode": "假人杀戮光环模式",
   "asa.config.all.comment.fakeKillAuraMode": "假人识别模式：混合模式（延迟或前缀任一满足）、延迟模式或前缀模式。",
+  "asa.config.all.name.commandPmBaseCmd": "PM指令自定义运行命令",
+  "asa.config.all.comment.commandPmBaseCmd": "player {player} {action}",
+  "asa.config.all.name.blockEntityOptimization": "方块实体优化",
+  "asa.config.all.comment.blockEntityOptimization": "在OBE(OptimizedBlockEntity)的基础上，让帧数再翻一倍(CPU瓶颈)",
   "asa.opts.fpka.mix": "混合模式",
   "asa.opts.fpka.byPing": "延迟模式",
   "asa.opts.fpka.byPrefix": "前缀模式",
@@ -229,15 +233,5 @@
   "asa.asyncLitematicaLoad.start": "[ASA] 开始多线程加载投影 \n 线程数: %s",
   "asa.asyncLitematicaLoad.working": "[ASA] 投影正在加载请等待加载任务执行完成",
   "asa.asyncLitematicaLoad.complete": "[ASA] 加载完成",
-  "asa.asyncLitematicaLoad.err": "[ASA] 原理图加载失败 %s",
-  "asa.gui.button.servuxReconnect": "更新",
-  "asa.opts.servux.auto": "自动",
-  "asa.opts.servux.passthrough": "直传",
-  "asa.opts.servux.to_legacy": "新转旧",
-  "asa.config.all.name.servuxConvertMode": "Servux 发包转换模式",
-  "asa.config.all.comment.servuxConvertMode": "Servux 协议转换模式：自动（握手探测）、直传（不转换）或新转旧（新版客户端连接旧版 Servux）。",
-  "asa.config.all.name.servuxLitematicaTaskToCmd": "投影旧版不支持任务转指令",
-  "asa.config.all.comment.servuxLitematicaTaskToCmd": "转旧版 Servux 时，将旧版不支持的投影创造模式填充、替换、删除任务自动转为原版指令执行。",
-  "asa.config.all.name.servuxReconnectLitematica": "更新投影 Servux 连接",
-  "asa.config.all.comment.servuxReconnectLitematica": "触发后让 Litematica 重新尝试连接服务端的 Servux。"
+  "asa.asyncLitematicaLoad.err": "[ASA] 原理图加载失败 %s"
 }

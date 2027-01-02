@@ -81,7 +81,8 @@ public class PlayerManipulateCommand {
                 MCUtils.executeTask(() -> {
                     float progress = (float) cur.incrementAndGet() / size;
                     ChatHelper.actionBar(ProgressBar.getProgress(progress, "[PM] %s -> %s".formatted(playerName, action)));
-                    MCUtils.executeCommand("player %s %s".formatted(playerName, action));
+                    String parsedCommand = parseCommand(playerName, action);
+                    MCUtils.executeCommand(parsedCommand);
                 });
             }
             catch (Exception e) {
@@ -106,13 +107,19 @@ public class PlayerManipulateCommand {
 
     private static CompletableFuture<Suggestions> getActionSuggestions(CommandContext<FabricClientCommandSource> sp,
                                                                        SuggestionsBuilder c) {
-        return CommandUtils.getSuggestions("player x ").thenApply(suggestions -> {
+        String parsedCommand = parseCommand("x", "");
+        return CommandUtils.getSuggestions(parsedCommand).thenApply(suggestions -> {
             for (Suggestion s : suggestions.getList()) {
                 String text = s.getText().replace(" ", "");
                 c.suggest(text);
             }
             return c.build();
         });
+    }
+
+    private static String parseCommand(String playerName, String action) {
+        String prefix = Configs.Commands.PLAYER_MANIPULATE_COMMAND_BASE_CMD.getStringValue();
+        return prefix.replace("{player}", playerName).replace("{action}", action);
     }
 }
 
