@@ -20,7 +20,6 @@ public class UpdateChecker {
     private static final HttpClient CLIENT = HttpClient.newBuilder().executor(ThreadUtils.THREAD_POOL).connectTimeout(Duration.ofSeconds(5)).build();
     private static final URI VERSIONS_URL = URI.create("https://api.github.com/repos/jfglzs/Antideath-survival-assistant/releases/latest");
     private static final URI DOWNLOAD_URL = URI.create("https://modrinth.com/mod/antideath-survival-assistant");
-    private static boolean firstCheck = true;
     public static boolean hasUpdate;
     public static String versionLastest;
     public static String updateInfo;
@@ -47,7 +46,6 @@ public class UpdateChecker {
 
             if (lv > cv) {
                 hasUpdate = true;
-                firstCheck = false;
                 versionLastest = latestVersion;
                 AsaMod.LOGGER.info("AsaMod v{} is ready!", versionLastest);
                 sendUpdateMessage();
@@ -59,21 +57,19 @@ public class UpdateChecker {
     }
 
     public static void sendUpdateMessage() {
-        if (! firstCheck) {
-            if (hasUpdate) {
-                MCUtils.executeTask(() -> {
-                    MutableComponent component = ChatHelper.c(Component.translatable("asa.checkupdate.available", versionLastest, AsaMod.version, updateInfo)).copy();
-                    Style style = component.getStyle();
-                    //? if >=1.21.5 {
-                    style = style.withClickEvent(new ClickEvent.OpenUrl(DOWNLOAD_URL))
-                    //?} else {
-                    /*style = style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DOWNLOAD_URL.toString()))
-                    *///?}
-                                 .applyFormat(ChatFormatting.GOLD).applyFormat(ChatFormatting.UNDERLINE).applyFormat(ChatFormatting.BOLD);
-                    component.setStyle(style);
-                    ChatHelper.clientChat(component);
-                });
-            }
+        if (hasUpdate) {
+            MCUtils.executeTask(() -> {
+                MutableComponent component = ChatHelper.c(Component.translatable("asa.checkupdate.available", versionLastest, AsaMod.version, updateInfo)).copy();
+                Style style = component.getStyle();
+                //? if >=1.21.5 {
+                style = style.withClickEvent(new ClickEvent.OpenUrl(DOWNLOAD_URL))
+                             //?} else {
+                             /*style = style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, DOWNLOAD_URL.toString()))
+                              *///?}
+                             .applyFormat(ChatFormatting.GOLD).applyFormat(ChatFormatting.UNDERLINE).applyFormat(ChatFormatting.BOLD);
+                component.setStyle(style);
+                ChatHelper.clientChat(component);
+            });
         }
         else {
             ThreadUtils.THREAD_POOL.execute(UpdateChecker::checkForUpdates);

@@ -37,13 +37,13 @@ body:
       placeholder: I want to see a fancy starry sky when I look up at midnight.
     validations:
       required: true
-  - type: textarea
+  - type: textarea / 请输入文本
     id: other-information
     attributes:
       label: Other information
       description: Other useful information to this feature request. Leave empty if there is none.
   - type: checkboxes
-    id: code-confirmation
+    id: code-confirmation / 确认
     attributes:
       label: Confirmation
       description: Please confirm
