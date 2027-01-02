@@ -68,13 +68,15 @@ public abstract class GuiSchematicLoad_Mixin {
         return original.call(dir, fileName);
     }
 
+    // Native async builds call createFromFile in schematicLoadPreAction (GuiSchematicLoadAsync_Mixin).
     @Inject(
             method = "actionPerformedWithButton",
             at = @At(
                     value = "INVOKE",
                     target = "Lfi/dy/masa/litematica/schematic/LitematicaSchematic;createFromFile(Ljava/nio/file/Path;Ljava/lang/String;)Lfi/dy/masa/litematica/schematic/LitematicaSchematic;"
             ),
-            cancellable = true
+            cancellable = true,
+            require = 0
     )
             //~ if >=26.4 'CallbackInfo' -> 'CallbackInfoReturnable<?>' {
     private void actionPerformedWithButton(ButtonBase button, int mouseButton,
